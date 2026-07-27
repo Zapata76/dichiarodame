@@ -1,0 +1,174 @@
+<!-- Purpose: Presents inspectable reconciliation output without deriving new financial facts. -->
+<ng-container *transloco="let t">
+  <section class="panel result-panel" aria-labelledby="result-title">
+    <div class="panel-heading">
+      <div>
+        <h2 id="result-title">{{ t('reconciliation.resultTitle') }}</h2>
+        <p>{{ t('reconciliation.resultHelp') }}</p>
+      </div>
+      <strong
+        class="outcome"
+        [class.blocked]="result().lots.status === 'blocked'"
+      >
+        {{ t('reconciliation.status.' + result().reconciliation.status) }}
+      </strong>
+    </div>
+    <dl class="evidence">
+      <div>
+        <dt>{{ t('reconciliation.semanticHash') }}</dt>
+        <dd><code>{{ result().reconciliation.semanticHash }}</code></dd>
+      </div>
+      <div>
+        <dt>{{ t('reconciliation.lotsCount') }}</dt>
+        <dd>{{ result().lots.lots.length }}</dd>
+      </div>
+      <div>
+        <dt>{{ t('reconciliation.allocationsCount') }}</dt>
+        <dd>{{ result().lots.allocations.length }}</dd>
+      </div>
+      <div>
+        <dt>{{ t('reconciliation.transfersCount') }}</dt>
+        <dd>{{ result().lots.transferLinks.length }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  @if (findings().length > 0) {
+    <section class="panel findings" aria-labelledby="findings-title">
+      <h2 id="findings-title">{{ t('reconciliation.findingsTitle') }}</h2>
+      <ul>
+        @for (finding of findings(); track finding.code + finding.reference) {
+          <li>
+            <strong>{{ finding.code }}</strong>
+            <code>{{ finding.reference }}</code>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (result().reconciliation.quantity.length > 0) {
+    <section class="panel table-panel" aria-labelledby="quantity-title">
+      <h2 id="quantity-title">{{ t('reconciliation.quantityResults') }}</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ t('reconciliation.instrument') }}</th>
+              <th>{{ t('reconciliation.opening') }}</th>
+              <th>{{ t('reconciliation.eventDelta') }}</th>
+              <th>{{ t('reconciliation.expected') }}</th>
+              <th>{{ t('reconciliation.actual') }}</th>
+              <th>{{ t('reconciliation.difference') }}</th>
+              <th>{{ t('reconciliation.rowStatus') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (
+              row of result().reconciliation.quantity;
+              track row.scopeId + row.instrumentId
+            ) {
+              <tr>
+                <td>{{ row.instrumentId }}</td>
+                <td>{{ row.opening }}</td>
+                <td>{{ row.eventDelta }}</td>
+                <td>{{ row.expectedClosing }}</td>
+                <td>{{ row.actualClosing ?? '—' }}</td>
+                <td>{{ row.difference ?? '—' }}</td>
+                <td>{{ row.status }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  @if (result().reconciliation.cash.length > 0) {
+    <section class="panel table-panel" aria-labelledby="cash-result-title">
+      <h2 id="cash-result-title">{{ t('reconciliation.cashResults') }}</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ t('reconciliation.currency') }}</th>
+              <th>{{ t('reconciliation.opening') }}</th>
+              <th>{{ t('reconciliation.eventDelta') }}</th>
+              <th>{{ t('reconciliation.expected') }}</th>
+              <th>{{ t('reconciliation.actual') }}</th>
+              <th>{{ t('reconciliation.difference') }}</th>
+              <th>{{ t('reconciliation.rowStatus') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (
+              row of result().reconciliation.cash;
+              track row.scopeId + row.currency
+            ) {
+              <tr>
+                <td>{{ row.currency }}</td>
+                <td>{{ row.opening }}</td>
+                <td>{{ row.eventDelta }}</td>
+                <td>{{ row.expectedClosing }}</td>
+                <td>{{ row.actualClosing ?? '—' }}</td>
+                <td>{{ row.difference ?? '—' }}</td>
+                <td>{{ row.status }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  @if (result().lots.lots.length > 0) {
+    <section class="panel table-panel" aria-labelledby="lots-title">
+      <h2 id="lots-title">{{ t('reconciliation.lotsTitle') }}</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ t('reconciliation.instrument') }}</th>
+              <th>{{ t('reconciliation.openedOn') }}</th>
+              <th>{{ t('reconciliation.quantity') }}</th>
+              <th>{{ t('reconciliation.remaining') }}</th>
+              <th>{{ t('reconciliation.historicalCost') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (lot of result().lots.lots; track lot.lotId) {
+              <tr>
+                <td>{{ lot.instrumentId }}</td>
+                <td>{{ lot.openedOn }}</td>
+                <td>{{ lot.quantity }}</td>
+                <td>{{ lot.remainingQuantity }}</td>
+                <td>
+                  {{ lot.historicalCost.amount }}
+                  {{ lot.historicalCost.currency }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  @if (result().lots.transferLinks.length > 0) {
+    <section class="panel" aria-labelledby="transfers-title">
+      <h2 id="transfers-title">{{ t('reconciliation.transfersTitle') }}</h2>
+      <ul class="transfers">
+        @for (link of result().lots.transferLinks; track link.transferLinkId) {
+          <li>
+            <strong>{{ link.quantity }}</strong>
+            · {{ link.originalAcquisitionDate }}
+            · {{ link.originalCost.amount }} {{ link.originalCost.currency }}
+            <code>
+              {{ link.outboundFingerprint }} → {{ link.inboundFingerprint }}
+            </code>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</ng-container>

@@ -1,0 +1,5 @@
+# Purpose: Keeps repository text reproducible across platforms.
+# Boundaries: Binary and user-owned artifact handling remains governed by .gitignore.
+
+* text=auto eol=lf
+*.ico binary

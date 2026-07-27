@@ -1,0 +1,64 @@
+/**
+ * Purpose: Styles the accessible local application shell and privacy notice.
+ * Boundaries:
+ * - Uses only locally bundled resources.
+ */
+:host {
+  display: block;
+  min-height: 100vh;
+  color: #172126;
+  background: #f6f3ec;
+  font-family: Arial, sans-serif;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+  border-bottom: 1px solid #c8c2b4;
+}
+
+.brand {
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.edition {
+  color: #3c6255;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.privacy-banner {
+  padding: 0.75rem clamp(1rem, 5vw, 4rem);
+  color: #fff;
+  background: #3c6255;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+main {
+  width: min(52rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(3rem, 10vw, 8rem) 0;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  background: #172126;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}

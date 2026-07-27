@@ -1,0 +1,256 @@
+{
+  "request": {
+    "schemaVersion": "1.0.0",
+    "taxYear": "2025",
+    "formYear": "2026",
+    "ruleSetVersion": "it-2025-pf2026.0.2.0",
+    "scenario": {
+      "schemaVersion": "1.0.0",
+      "scenarioId": "scenario.rt.standard",
+      "kind": "rt_ordinary_equity",
+      "label": "Synthetic empty RT scenario",
+      "options": {
+        "costMethod": "newest_first",
+        "proceedsDate": "trade_date",
+        "costDate": "acquisition_date"
+      },
+      "selected": true
+    },
+    "events": [],
+    "openingLots": [],
+    "adjustments": [],
+    "instruments": [],
+    "exchangeRates": [],
+    "instrumentClassifications": [],
+    "priorLosses": [],
+    "realizedComparisons": []
+  },
+  "response": {
+    "schemaVersion": "1.0.0",
+    "status": "complete",
+    "filingReadiness": "calculation_complete",
+    "taxYear": "2025",
+    "formYear": "2026",
+    "ruleSetVersion": "it-2025-pf2026.0.2.0",
+    "ruleSetManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "scenario": {
+      "schemaVersion": "1.0.0",
+      "scenarioId": "scenario.rt.standard",
+      "kind": "rt_ordinary_equity",
+      "label": "Synthetic empty RT scenario",
+      "options": {
+        "costDate": "acquisition_date",
+        "costMethod": "newest_first",
+        "proceedsDate": "trade_date"
+      },
+      "selected": true
+    },
+    "policy": {
+      "classification": "ordinary_equity_non_qualified",
+      "lotOrder": "newest_first",
+      "costScale": "12",
+      "rounding": "half_up",
+      "proceedsDate": "trade_date",
+      "costDate": "acquisition_date",
+      "taxRate": "0.26"
+    },
+    "operations": [],
+    "totals": {
+      "amounts": {
+        "grossProceeds": {
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "2",
+          "method": "half_up"
+        },
+        "accessoryCosts": {
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "2",
+          "method": "half_up"
+        },
+        "netProceeds": {
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "2",
+          "method": "half_up"
+        },
+        "historicalCost": {
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "2",
+          "method": "half_up"
+        },
+        "resultBeforeLosses": {
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "2",
+          "method": "half_up"
+        },
+        "priorLossesAvailable": {
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "2",
+          "method": "half_up"
+        },
+        "priorLossesApplied": {
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "2",
+          "method": "half_up"
+        },
+        "taxableResult": {
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "2",
+          "method": "half_up"
+        },
+        "substituteTax": {
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "2",
+          "method": "half_up"
+        },
+        "currentYearLoss": {
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "2",
+          "method": "half_up"
+        },
+        "priorLossesRemaining": {
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "2",
+          "method": "half_up"
+        },
+        "formRecognizedCost": {
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "2",
+          "method": "half_up"
+        }
+      },
+      "lossApplications": []
+    },
+    "residualLots": [],
+    "blockers": [],
+    "decisions": [
+      {
+        "decisionId": "decision.rt.scope",
+        "option": "ordinary_equity_non_qualified",
+        "rationale": "Synthetic governed ordinary-equity scope.",
+        "ruleId": "RT-SCOPE-001",
+        "scenarioId": "scenario.rt.standard",
+        "sourceIds": [
+          "tuir-art67",
+          "redditi-pf-2026-rt"
+        ]
+      },
+      {
+        "decisionId": "decision.rt.lots",
+        "option": "newest_first",
+        "rationale": "Synthetic governed lot order.",
+        "ruleId": "RT-LOTS-001",
+        "scenarioId": "scenario.rt.standard",
+        "sourceIds": [
+          "tuir-art67",
+          "redditi-pf-2026-rt"
+        ]
+      },
+      {
+        "decisionId": "decision.rt.fx-dates",
+        "option": "acquisition_and_disposal_trade_dates",
+        "rationale": "Synthetic governed conversion dates.",
+        "ruleId": "RT-BASIS-001",
+        "scenarioId": "scenario.rt.standard",
+        "sourceIds": [
+          "tuir-art68",
+          "tuir-art9-comma2"
+        ]
+      }
+    ],
+    "calculationSemanticHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "formMapping": {
+      "schemaVersion": "1.0.0",
+      "mappingVersion": "redditi-pf-2026.rt.1.0.0",
+      "model": "RedditiPf2026",
+      "framework": "RT",
+      "section": "II-A/II-B",
+      "fields": [
+        {
+          "path": "RT11.1",
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "0",
+          "method": "half_up",
+          "sourceTotal": "grossProceeds"
+        },
+        {
+          "path": "RT11.2",
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "0",
+          "method": "half_up",
+          "sourceTotal": "formRecognizedCost"
+        },
+        {
+          "path": "RT52.1",
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "0",
+          "method": "half_up",
+          "sourceTotal": "currentYearLoss"
+        },
+        {
+          "path": "RT52.2",
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "0",
+          "method": "half_up",
+          "sourceTotal": "resultBeforeLosses"
+        },
+        {
+          "path": "RT71.3",
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "0",
+          "method": "half_up",
+          "sourceTotal": "priorLossesApplied"
+        },
+        {
+          "path": "RT72",
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "0",
+          "method": "half_up",
+          "sourceTotal": "taxableResult"
+        },
+        {
+          "path": "RT73",
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "0",
+          "method": "half_up",
+          "sourceTotal": "substituteTax"
+        },
+        {
+          "path": "RT74",
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "0",
+          "method": "half_up",
+          "sourceTotal": "substituteTax"
+        },
+        {
+          "path": "RT102",
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "0",
+          "method": "half_up",
+          "sourceTotal": "currentYearLoss"
+        }
+      ]
+    },
+    "semanticHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  }
+}

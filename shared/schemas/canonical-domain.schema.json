@@ -1,0 +1,743 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dichiarodame.invalid/schemas/canonical-domain.schema.json",
+  "title": "Dichiaro da me canonical domain bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "sourceDocumentRefs",
+    "rawRecords",
+    "canonicalEvents",
+    "instruments",
+    "taxLots",
+    "lotAllocations",
+    "transferLinks",
+    "adjustments",
+    "calculationScenarios",
+    "taxDeterminations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "sourceDocumentRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SourceDocumentRef"
+      }
+    },
+    "rawRecords": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RawRecord"
+      }
+    },
+    "canonicalEvents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CanonicalEvent"
+      }
+    },
+    "instruments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Instrument"
+      }
+    },
+    "taxLots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TaxLot"
+      }
+    },
+    "lotAllocations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LotAllocation"
+      }
+    },
+    "transferLinks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TransferLink"
+      }
+    },
+    "adjustments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Adjustment"
+      }
+    },
+    "calculationScenarios": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CalculationScenario"
+      }
+    },
+    "taxDeterminations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/TaxDetermination"
+      }
+    }
+  },
+  "$defs": {
+    "Identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "Date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "Timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "NullableString": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "EventType": {
+      "enum": [
+        "trade",
+        "dividend",
+        "interest",
+        "withholding_tax",
+        "fee",
+        "cash_movement",
+        "fx_conversion",
+        "transfer_in",
+        "transfer_out",
+        "corporate_action",
+        "position_snapshot",
+        "unsupported"
+      ]
+    },
+    "EventStatus": {
+      "enum": [
+        "normalized",
+        "warning",
+        "unsupported",
+        "blocked"
+      ]
+    },
+    "Capability": {
+      "enum": [
+        "trades",
+        "dividends",
+        "interest",
+        "withholding_taxes",
+        "fees",
+        "cash",
+        "fx",
+        "transfers",
+        "corporate_actions",
+        "positions"
+      ]
+    },
+    "DocumentRole": {
+      "enum": [
+        "activity",
+        "cash",
+        "positions",
+        "tax_report",
+        "prior_state",
+        "supplemental"
+      ]
+    },
+    "StringList": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "ScalarMap": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "Money": {
+      "$ref": "value-objects.schema.json#/$defs/Money"
+    },
+    "SourceDocumentRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "documentId",
+        "contentSha256",
+        "role",
+        "adapterId",
+        "adapterVersion"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "documentId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "contentSha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "role": {
+          "$ref": "#/$defs/DocumentRole"
+        },
+        "adapterId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "adapterVersion": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "RawRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "recordId",
+        "sourceDocumentId",
+        "sourceLocator",
+        "adapterId",
+        "adapterVersion",
+        "recordType",
+        "originalFields",
+        "status",
+        "warnings"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "recordId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "sourceDocumentId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "sourceLocator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapterId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "adapterVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recordType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "originalFields": {
+          "$ref": "#/$defs/ScalarMap"
+        },
+        "status": {
+          "$ref": "#/$defs/EventStatus"
+        },
+        "warnings": {
+          "$ref": "#/$defs/StringList"
+        }
+      }
+    },
+    "CanonicalSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documentHash",
+        "locator",
+        "adapterId",
+        "adapterVersion",
+        "rawRecordId"
+      ],
+      "properties": {
+        "documentHash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapterId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "adapterVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rawRecordId": {
+          "$ref": "#/$defs/Identifier"
+        }
+      }
+    },
+    "CanonicalEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "eventId",
+        "fingerprint",
+        "eventType",
+        "status",
+        "source",
+        "instrumentId",
+        "tradeDate",
+        "settlementDate",
+        "paymentDate",
+        "snapshotDate",
+        "quantity",
+        "amount",
+        "attributes",
+        "warnings"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "eventId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "eventType": {
+          "$ref": "#/$defs/EventType"
+        },
+        "status": {
+          "$ref": "#/$defs/EventStatus"
+        },
+        "source": {
+          "$ref": "#/$defs/CanonicalSource"
+        },
+        "instrumentId": {
+          "$ref": "#/$defs/NullableString"
+        },
+        "tradeDate": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "settlementDate": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "paymentDate": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "snapshotDate": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantity": {
+          "oneOf": [
+            {
+              "$ref": "value-objects.schema.json#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "amount": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attributes": {
+          "$ref": "#/$defs/ScalarMap"
+        },
+        "warnings": {
+          "$ref": "#/$defs/StringList"
+        }
+      }
+    },
+    "Instrument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "instrumentId",
+        "identifierType",
+        "identifierValue",
+        "isin",
+        "conid",
+        "ticker",
+        "displayName",
+        "currency",
+        "instrumentType",
+        "status"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "instrumentId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "identifierType": {
+          "enum": [
+            "isin",
+            "conid",
+            "stable",
+            "ticker"
+          ]
+        },
+        "identifierValue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "isin": {
+          "$ref": "#/$defs/NullableString"
+        },
+        "conid": {
+          "$ref": "#/$defs/NullableString"
+        },
+        "ticker": {
+          "$ref": "#/$defs/NullableString"
+        },
+        "displayName": {
+          "$ref": "#/$defs/NullableString"
+        },
+        "currency": {
+          "oneOf": [
+            {
+              "$ref": "value-objects.schema.json#/$defs/Currency"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "instrumentType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "$ref": "#/$defs/EventStatus"
+        }
+      }
+    },
+    "TaxLot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "lotId",
+        "instrumentId",
+        "openedOn",
+        "quantity",
+        "remainingQuantity",
+        "historicalCost",
+        "sourceEventFingerprints"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "lotId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "instrumentId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "openedOn": {
+          "$ref": "#/$defs/Date"
+        },
+        "quantity": {
+          "$ref": "value-objects.schema.json#/$defs/Quantity"
+        },
+        "remainingQuantity": {
+          "$ref": "value-objects.schema.json#/$defs/Quantity"
+        },
+        "historicalCost": {
+          "$ref": "#/$defs/Money"
+        },
+        "sourceEventFingerprints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Sha256"
+          }
+        }
+      }
+    },
+    "LotAllocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "allocationId",
+        "disposalFingerprint",
+        "taxLotId",
+        "quantity",
+        "allocatedCost"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "allocationId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "disposalFingerprint": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "taxLotId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "quantity": {
+          "$ref": "value-objects.schema.json#/$defs/Quantity"
+        },
+        "allocatedCost": {
+          "$ref": "#/$defs/Money"
+        }
+      }
+    },
+    "TransferLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "transferLinkId",
+        "outboundFingerprint",
+        "inboundFingerprint",
+        "quantity",
+        "originalAcquisitionDate",
+        "originalCost",
+        "status"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "transferLinkId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "outboundFingerprint": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "inboundFingerprint": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "quantity": {
+          "$ref": "value-objects.schema.json#/$defs/Quantity"
+        },
+        "originalAcquisitionDate": {
+          "$ref": "#/$defs/Date"
+        },
+        "originalCost": {
+          "$ref": "#/$defs/Money"
+        },
+        "status": {
+          "$ref": "#/$defs/EventStatus"
+        }
+      }
+    },
+    "Adjustment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "adjustmentId",
+        "targetFingerprint",
+        "reason",
+        "createdAtLocal",
+        "impact",
+        "reversible"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "adjustmentId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "targetFingerprint": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "createdAtLocal": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "impact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "before",
+            "after"
+          ],
+          "properties": {
+            "field": {
+              "type": "string",
+              "minLength": 1
+            },
+            "before": {
+              "$ref": "#/$defs/NullableString"
+            },
+            "after": {
+              "$ref": "#/$defs/NullableString"
+            }
+          }
+        },
+        "reversible": {
+          "const": true
+        }
+      }
+    },
+    "CalculationScenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "scenarioId",
+        "kind",
+        "label",
+        "options",
+        "selected"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "scenarioId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "selected": {
+          "type": "boolean"
+        }
+      }
+    },
+    "TaxDetermination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "determinationId",
+        "determinationType",
+        "inputFingerprints",
+        "scenarioId",
+        "ruleSetVersion",
+        "amounts",
+        "status",
+        "warnings"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "determinationId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "determinationType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputFingerprints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Sha256"
+          }
+        },
+        "scenarioId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "ruleSetVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amounts": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Money"
+          }
+        },
+        "status": {
+          "$ref": "#/$defs/EventStatus"
+        },
+        "warnings": {
+          "$ref": "#/$defs/StringList"
+        }
+      }
+    }
+  }
+}

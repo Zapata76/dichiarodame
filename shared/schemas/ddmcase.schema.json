@@ -1,0 +1,445 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dichiarodame.invalid/schemas/ddmcase.schema.json",
+  "title": "Dichiaro da me portable case",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/EncryptedEnvelope"
+    },
+    {
+      "$ref": "#/$defs/ClearCase"
+    }
+  ],
+  "$defs": {
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "Timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "Year": {
+      "type": "string",
+      "pattern": "^\\d{4}$"
+    },
+    "Base64": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+    },
+    "Encryption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "nonceBase64",
+        "tagLengthBits",
+        "kdf",
+        "ciphertextBase64",
+        "authenticationTagBase64"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "AES-256-GCM"
+        },
+        "nonceBase64": {
+          "$ref": "#/$defs/Base64"
+        },
+        "tagLengthBits": {
+          "const": 128
+        },
+        "kdf": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "iterations",
+            "saltBase64"
+          ],
+          "properties": {
+            "name": {
+              "const": "PBKDF2-HMAC-SHA-256"
+            },
+            "iterations": {
+              "type": "integer",
+              "minimum": 100000,
+              "maximum": 2000000
+            },
+            "saltBase64": {
+              "$ref": "#/$defs/Base64"
+            }
+          }
+        },
+        "ciphertextBase64": {
+          "$ref": "#/$defs/Base64"
+        },
+        "authenticationTagBase64": {
+          "$ref": "#/$defs/Base64"
+        }
+      }
+    },
+    "EncryptedEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "magic",
+        "formatVersion",
+        "payloadKind",
+        "encryption"
+      ],
+      "properties": {
+        "magic": {
+          "const": "DICHIARO_DA_ME_CASE"
+        },
+        "formatVersion": {
+          "const": "1.0.0"
+        },
+        "payloadKind": {
+          "const": "case"
+        },
+        "encryption": {
+          "$ref": "#/$defs/Encryption"
+        }
+      }
+    },
+    "ClearCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "magic",
+        "formatVersion",
+        "warning",
+        "payload"
+      ],
+      "properties": {
+        "magic": {
+          "const": "DICHIARO_DA_ME_CASE_CLEAR"
+        },
+        "formatVersion": {
+          "const": "1.0.0"
+        },
+        "warning": {
+          "const": "UNENCRYPTED_LOCAL_EXPORT"
+        },
+        "payload": {
+          "$ref": "#/$defs/Payload"
+        }
+      }
+    },
+    "Header": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "magic",
+        "formatVersion",
+        "schemaVersion",
+        "payloadKind"
+      ],
+      "properties": {
+        "magic": {
+          "const": "DICHIARO_DA_ME_CASE"
+        },
+        "formatVersion": {
+          "const": "1.0.0"
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "payloadKind": {
+          "const": "case"
+        }
+      }
+    },
+    "Manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "appVersion",
+        "buildRevision",
+        "caseSchemaVersion",
+        "taxYear",
+        "adapterVersions",
+        "ruleSetVersion",
+        "exportedAtLocal",
+        "sourceManifestSha256"
+      ],
+      "properties": {
+        "appVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "buildRevision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "caseSchemaVersion": {
+          "const": "1.0.0"
+        },
+        "taxYear": {
+          "$ref": "#/$defs/Year"
+        },
+        "adapterVersions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "ruleSetVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exportedAtLocal": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "sourceManifestSha256": {
+          "$ref": "#/$defs/Sha256"
+        }
+      }
+    },
+    "WorkspaceMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "caseId",
+        "formYear",
+        "state",
+        "createdAtLocal",
+        "updatedAtLocal"
+      ],
+      "properties": {
+        "caseId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "formYear": {
+          "$ref": "#/$defs/Year"
+        },
+        "state": {
+          "enum": [
+            "empty",
+            "selecting_files",
+            "parsing",
+            "normalizing",
+            "needs_documents",
+            "needs_review",
+            "blocked",
+            "reconciled",
+            "calculating",
+            "calculated",
+            "export_required",
+            "exported",
+            "import_failed",
+            "runtime_not_local",
+            "unsupported_rule_set"
+          ]
+        },
+        "createdAtLocal": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "updatedAtLocal": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "WorkspaceRecord": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "AuditEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "auditId",
+        "actor",
+        "action",
+        "occurredAtLocal",
+        "reason"
+      ],
+      "properties": {
+        "auditId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor": {
+          "const": "local-session"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurredAtLocal": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "contentSha256"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "SHA-256"
+        },
+        "contentSha256": {
+          "$ref": "#/$defs/Sha256"
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "header",
+        "manifest",
+        "workspaceMetadata",
+        "sourceDocumentRefs",
+        "rawRecords",
+        "canonicalEvents",
+        "instruments",
+        "taxLots",
+        "lotAllocations",
+        "transferLinks",
+        "reconciliation",
+        "exchangeRates",
+        "adjustments",
+        "scenarios",
+        "taxDeterminations",
+        "formMappings",
+        "brokerComparisons",
+        "workspaceAudit",
+        "integrity"
+      ],
+      "properties": {
+        "header": {
+          "$ref": "#/$defs/Header"
+        },
+        "manifest": {
+          "$ref": "#/$defs/Manifest"
+        },
+        "workspaceMetadata": {
+          "$ref": "#/$defs/WorkspaceMetadata"
+        },
+        "sourceDocumentRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/SourceDocumentRef"
+          }
+        },
+        "rawRecords": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/RawRecord"
+          }
+        },
+        "canonicalEvents": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/CanonicalEvent"
+          }
+        },
+        "instruments": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/Instrument"
+          }
+        },
+        "taxLots": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/TaxLot"
+          }
+        },
+        "lotAllocations": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/LotAllocation"
+          }
+        },
+        "transferLinks": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/TransferLink"
+          }
+        },
+        "reconciliation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkspaceRecord"
+          }
+        },
+        "exchangeRates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkspaceRecord"
+          }
+        },
+        "adjustments": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/Adjustment"
+          }
+        },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/CalculationScenario"
+          }
+        },
+        "taxDeterminations": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/TaxDetermination"
+          }
+        },
+        "formMappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkspaceRecord"
+          }
+        },
+        "brokerComparisons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkspaceRecord"
+          }
+        },
+        "workspaceAudit": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AuditEntry"
+          }
+        },
+        "integrity": {
+          "$ref": "#/$defs/Integrity"
+        }
+      }
+    }
+  }
+}

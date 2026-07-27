@@ -1,0 +1,63 @@
+/**
+ * Purpose: Styles the accessible local start page and controlled placeholders.
+ * Boundaries:
+ * - Uses no remote fonts or decorative image requests.
+ */
+.eyebrow {
+  color: #3c6255;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 18ch;
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 0.98;
+}
+
+.intro {
+  max-width: 44rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.action {
+  display: block;
+  min-height: 7rem;
+  padding: 1rem;
+  border: 1px solid #a9a292;
+  border-radius: 0.5rem;
+  color: #43413b;
+  background: #ece8df;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+}
+
+.action:hover {
+  border-color: #3c6255;
+  background: #f6f3ec;
+}
+
+.action span {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.runtime {
+  padding-top: 1rem;
+  border-top: 1px solid #c8c2b4;
+}

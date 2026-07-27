@@ -1,0 +1,22 @@
+/**
+ * Purpose: Defines global browser defaults for the local Angular application.
+ * Boundaries:
+ * - Must not reference remote fonts, stylesheets, or CDN assets.
+ */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 20rem;
+  background: #f6f3ec;
+}
+
+body {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid #b14d2b;
+  outline-offset: 3px;
+}

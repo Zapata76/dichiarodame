@@ -1,0 +1,268 @@
+/**
+ * Purpose: Styles dense reconciliation evidence as accessible, responsive local UI.
+ * Boundaries:
+ * - Uses bundled CSS only and conveys every status with text as well as color.
+ */
+.back-link {
+  color: #3c6255;
+}
+
+.eyebrow {
+  margin-top: 2rem;
+  color: #3c6255;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1;
+}
+
+.intro,
+.privacy-note {
+  max-width: 50rem;
+  line-height: 1.6;
+}
+
+.privacy-note {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #3c6255;
+  background: #ebe7dc;
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0;
+  padding: 1.25rem;
+  border: 1px solid #c8c2b4;
+  border-radius: 0.5rem;
+  background: #fffdf8;
+}
+
+.panel h2,
+.panel p {
+  margin: 0;
+}
+
+.panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.event-count,
+.outcome {
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  color: #24483d;
+  background: #dce8df;
+  font-weight: 700;
+}
+
+.outcome.blocked {
+  color: #7a2e1d;
+  background: #f7d9cd;
+}
+
+fieldset {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid #d8d2c5;
+}
+
+legend {
+  padding: 0 0.4rem;
+  font-weight: 700;
+}
+
+.balance-row,
+.mechanics,
+.adjustment-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+  color: #27352f;
+  font-weight: 650;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #8a887f;
+  border-radius: 0.25rem;
+  color: #1d2824;
+  background: #fff;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.reason {
+  grid-column: 1 / -1;
+}
+
+button,
+.primary-link {
+  width: fit-content;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid #24483d;
+  border-radius: 0.25rem;
+  color: #fff;
+  background: #3c6255;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button.secondary,
+button.quiet {
+  color: #24483d;
+  background: transparent;
+}
+
+button.quiet {
+  min-height: 2.3rem;
+  padding: 0.4rem 0.65rem;
+  border-color: #8a887f;
+}
+
+.mechanics-note,
+.state-note {
+  color: #665e52;
+  font-size: 0.9rem;
+}
+
+.state-note {
+  color: #7a2e1d;
+  font-weight: 700;
+}
+
+.status {
+  padding: 0.9rem 1rem;
+  border-left: 4px solid #3c6255;
+  background: #dce8df;
+  font-weight: 700;
+}
+
+.adjustments,
+.findings ul,
+.transfers {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adjustments li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: start;
+  justify-content: space-between;
+  padding: 0.8rem;
+  background: #f2eee5;
+}
+
+.adjustments p {
+  margin: 0.35rem 0;
+}
+
+code {
+  overflow-wrap: anywhere;
+  font-size: 0.72rem;
+}
+
+.evidence {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.evidence div {
+  padding: 0.75rem;
+  background: #f2eee5;
+}
+
+.evidence dt {
+  color: #665e52;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.evidence dd {
+  margin: 0.35rem 0 0;
+}
+
+.findings {
+  border-left: 4px solid #b14d2b;
+  background: #fff4e8;
+}
+
+.findings li,
+.transfers li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.7rem;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 0.65rem;
+  border-bottom: 1px solid #d8d2c5;
+  text-align: left;
+}
+
+th {
+  color: #3c6255;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+@media (max-width: 42rem) {
+  .balance-row,
+  .mechanics,
+  .adjustment-form {
+    grid-template-columns: 1fr;
+  }
+}

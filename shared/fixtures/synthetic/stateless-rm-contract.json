@@ -1,0 +1,126 @@
+{
+  "request": {
+    "schemaVersion": "1.0.0",
+    "taxYear": "2025",
+    "formYear": "2026",
+    "ruleSetVersion": "it-2025-pf2026.0.3.0",
+    "scenario": {
+      "schemaVersion": "1.0.0",
+      "scenarioId": "scenario.rm.standard",
+      "kind": "rm_foreign_capital_income",
+      "label": "Synthetic empty RM scenario",
+      "options": {
+        "aggregation": "type_and_state",
+        "foreignTaxCredit": "out_of_scope",
+        "taxableBase": "gross_foreign_withholding",
+        "temporalCriterion": "payment_date"
+      },
+      "selected": true
+    },
+    "events": [],
+    "exchangeRates": [],
+    "incomeClassifications": [],
+    "withholdingLinks": [],
+    "controlReports": []
+  },
+  "response": {
+    "schemaVersion": "1.0.0",
+    "status": "complete",
+    "filingReadiness": "calculation_complete",
+    "taxYear": "2025",
+    "formYear": "2026",
+    "ruleSetVersion": "it-2025-pf2026.0.3.0",
+    "ruleSetManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "scenario": {
+      "schemaVersion": "1.0.0",
+      "scenarioId": "scenario.rm.standard",
+      "kind": "rm_foreign_capital_income",
+      "label": "Synthetic empty RM scenario",
+      "options": {
+        "aggregation": "type_and_state",
+        "foreignTaxCredit": "out_of_scope",
+        "taxableBase": "gross_foreign_withholding",
+        "temporalCriterion": "payment_date"
+      },
+      "selected": true
+    },
+    "policy": {
+      "paymentDate": "payment_date",
+      "taxableBase": "gross_foreign_withholding",
+      "aggregation": "type_and_state",
+      "rounding": "half_up"
+    },
+    "operations": [],
+    "totals": {
+      "amounts": {
+        "grossIncome": {
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "2",
+          "method": "half_up"
+        },
+        "foreignWithholding": {
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "2",
+          "method": "half_up"
+        },
+        "substituteTax": {
+          "analytic": "0",
+          "rounded": "0",
+          "scale": "2",
+          "method": "half_up"
+        }
+      },
+      "groups": [],
+      "controls": [],
+      "authority": "canonical_analytic_events"
+    },
+    "blockers": [],
+    "decisions": [
+      {
+        "decisionId": "decision.rm.scope",
+        "option": "documented_supported_categories_only",
+        "rationale": "Synthetic governed supported-category scope.",
+        "ruleId": "RM-SCOPE-001",
+        "scenarioId": "scenario.rm.standard",
+        "sourceIds": [
+          "tuir-art44",
+          "redditi-pf-2026-rm"
+        ]
+      },
+      {
+        "decisionId": "decision.rm.payment-date",
+        "option": "payment_date",
+        "rationale": "Synthetic governed receipt date.",
+        "ruleId": "RM-PAYMENT-001",
+        "scenarioId": "scenario.rm.standard",
+        "sourceIds": [
+          "tuir-art45",
+          "redditi-pf-2026-rm"
+        ]
+      },
+      {
+        "decisionId": "decision.rm.foreign-withholding",
+        "option": "gross_foreign_withholding",
+        "rationale": "Synthetic governed gross taxable base.",
+        "ruleId": "RM-WITHHOLDING-001",
+        "scenarioId": "scenario.rm.standard",
+        "sourceIds": [
+          "tuir-art18",
+          "redditi-pf-2026-rm"
+        ]
+      }
+    ],
+    "calculationSemanticHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "formMapping": {
+      "schemaVersion": "1.0.0",
+      "mappingVersion": "redditi-pf-2026.rm.1.0.0",
+      "model": "RedditiPf2026",
+      "framework": "RM",
+      "section": "II-A",
+      "rows": []
+    },
+    "semanticHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  }
+}

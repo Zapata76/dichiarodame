@@ -1,0 +1,83 @@
+<!--
+  Purpose: Renders the end-to-end guided checklist and honest readiness findings.
+  Boundaries: No user data leaves the volatile browser workspace.
+-->
+<section *transloco="let t" aria-labelledby="workflow-title">
+  <a routerLink="/" class="back-link">{{ t('workflow.back') }}</a>
+  <p class="eyebrow">{{ t('workflow.eyebrow') }}</p>
+  <h1 id="workflow-title">{{ t('workflow.title') }}</h1>
+  <p class="intro">{{ t('workflow.intro') }}</p>
+
+  @if (!store.hasWorkspace()) {
+    <section class="panel" aria-labelledby="workflow-empty">
+      <h2 id="workflow-empty">{{ t('workflow.emptyTitle') }}</h2>
+      <p>{{ t('workflow.emptyBody') }}</p>
+      <a class="primary-link" routerLink="/workspace">
+        {{ t('workflow.startAction') }}
+      </a>
+    </section>
+  } @else if (readiness(); as result) {
+    <section class="status-panel" [attr.data-status]="result.status">
+      <p>{{ t('workflow.outputStatus') }}</p>
+      <strong>{{ result.status }}</strong>
+      <span>{{ t('workflow.statusHelp.' + result.status) }}</span>
+    </section>
+
+    <ol class="steps" [attr.aria-label]="t('workflow.stepsLabel')">
+      @for (step of result.steps; track step.stepId; let index = $index) {
+        <li [attr.data-status]="step.status">
+          <span class="step-number">{{ index + 1 }}</span>
+          <div>
+            <h2>{{ t('workflow.steps.' + step.stepId) }}</h2>
+            <p>{{ t('workflow.stepStatus.' + step.status) }}</p>
+          </div>
+          <a [routerLink]="step.route">
+            {{ t('workflow.openStep') }}
+          </a>
+        </li>
+      }
+    </ol>
+
+    @if (result.blockers.length > 0) {
+      <section class="findings blocked" aria-labelledby="blocker-title">
+        <h2 id="blocker-title">{{ t('workflow.blockers') }}</h2>
+        <ul>
+          @for (item of result.blockers; track item.code + item.reference) {
+            <li><code>{{ item.code }}</code> — {{ item.reference }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (result.reviews.length > 0) {
+      <section class="findings review" aria-labelledby="review-title">
+        <h2 id="review-title">{{ t('workflow.reviews') }}</h2>
+        <ul>
+          @for (item of result.reviews; track item.code + item.reference) {
+            <li><code>{{ item.code }}</code> — {{ item.reference }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (result.warnings.length > 0) {
+      <section class="findings" aria-labelledby="warning-title">
+        <h2 id="warning-title">{{ t('workflow.warnings') }}</h2>
+        <ul>
+          @for (item of result.warnings; track item.code + item.reference) {
+            <li><code>{{ item.code }}</code> — {{ item.reference }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    <a class="primary-link" routerLink="/export">
+      {{ t('workflow.exportAction') }}
+    </a>
+    <aside class="help" aria-labelledby="workflow-help">
+      <h2 id="workflow-help">{{ t('workflow.helpTitle') }}</h2>
+      <p>{{ t('workflow.helpBody') }}</p>
+      <p>{{ t('workflow.disclaimer') }}</p>
+    </aside>
+  }
+</section>

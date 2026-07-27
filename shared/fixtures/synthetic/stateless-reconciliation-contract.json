@@ -1,0 +1,59 @@
+{
+  "request": {
+    "schemaVersion": "1.0.0",
+    "events": [],
+    "openingLots": [],
+    "adjustments": [],
+    "openingQuantities": [],
+    "closingQuantities": [],
+    "openingCash": [],
+    "closingCash": [],
+    "tolerances": {
+      "quantity": "0",
+      "cash": "0.01"
+    },
+    "lotStrategy": {
+      "strategyId": "synthetic.explicit-order",
+      "version": "1.0.0",
+      "order": "oldest_first",
+      "costScale": "8",
+      "rounding": "half_up"
+    }
+  },
+  "validation": {
+    "status": "complete",
+    "semanticHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "counts": {
+      "eventCount": 0,
+      "openingLotCount": 0,
+      "adjustmentCount": 0
+    },
+    "blockers": [],
+    "warnings": []
+  },
+  "reconciliation": {
+    "status": "complete",
+    "semanticHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "quantity": [],
+    "cash": [],
+    "incomeLinks": [],
+    "blockers": [],
+    "warnings": []
+  },
+  "lots": {
+    "status": "complete",
+    "semanticHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "strategy": {
+      "strategyId": "synthetic.explicit-order",
+      "version": "1.0.0",
+      "order": "oldest_first",
+      "costScale": "8",
+      "rounding": "half_up"
+    },
+    "lots": [],
+    "allocations": [],
+    "transferLinks": [],
+    "blockers": [],
+    "warnings": []
+  }
+}

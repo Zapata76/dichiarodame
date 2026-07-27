@@ -1,0 +1,239 @@
+<!--
+  Purpose: Renders documentary RW periods, independent scenario comparison and confirmation.
+  Boundaries: No hidden selection, filing submission, persistence, or broker-specific logic.
+-->
+<section *transloco="let t" aria-labelledby="rw-title">
+  <a routerLink="/workspace" class="back-link">{{ t('rw.back') }}</a>
+  <p class="eyebrow">{{ t('rw.eyebrow') }}</p>
+  <h1 id="rw-title">{{ t('rw.title') }}</h1>
+  <p class="intro">{{ t('rw.intro') }}</p>
+  <p class="privacy-note">{{ t('rw.privacy') }}</p>
+
+  <section class="panel" aria-labelledby="holdings-title">
+    <h2 id="holdings-title">{{ t('rw.holdingsTitle') }}</h2>
+    <p>{{ t('rw.holdingsHelp') }}</p>
+    @for (holding of holdings; track holding.holdingId; let index = $index) {
+      <fieldset>
+        <legend>{{ t('rw.holding') }} {{ index + 1 }}</legend>
+        <div class="fields">
+          <label>
+            {{ t('rw.category') }}
+            <select [name]="'category-' + index" [(ngModel)]="holding.category">
+              <option value="listed_equity">{{ t('rw.listedEquity') }}</option>
+              <option value="foreign_bond">{{ t('rw.foreignBond') }}</option>
+              <option value="foreign_fund">{{ t('rw.foreignFund') }}</option>
+              <option value="current_account">{{ t('rw.currentAccount') }}</option>
+            </select>
+          </label>
+          <label>
+            {{ t('rw.stateCode') }}
+            <input [name]="'state-' + index" [(ngModel)]="holding.stateCode"
+              pattern="[0-9]{3}" maxlength="3" required />
+          </label>
+          <label>
+            {{ t('rw.relationshipId') }}
+            <input [name]="'relationship-' + index"
+              [(ngModel)]="holding.relationshipId" required />
+          </label>
+          <label>
+            {{ t('rw.intermediaryGroup') }}
+            <input [name]="'intermediary-' + index"
+              [(ngModel)]="holding.intermediaryGroupId" required />
+          </label>
+          <label>
+            {{ t('rw.assetId') }}
+            <input [name]="'asset-' + index" [(ngModel)]="holding.assetId" required />
+          </label>
+          <label>
+            {{ t('rw.ownership') }}
+            <input [name]="'ownership-' + index"
+              [(ngModel)]="holding.ownershipPercent" inputmode="decimal" required />
+          </label>
+          <label>
+            {{ t('rw.valueCriterion') }}
+            <select [name]="'criterion-' + index"
+              [(ngModel)]="holding.valueCriterion">
+              <option value="market_value">{{ t('rw.marketValue') }}</option>
+              <option value="nominal_value">{{ t('rw.nominalValue') }}</option>
+              <option value="redemption_value">{{ t('rw.redemptionValue') }}</option>
+              <option value="acquisition_cost">{{ t('rw.acquisitionCost') }}</option>
+            </select>
+          </label>
+          <label>
+            {{ t('rw.periodStart') }}
+            <input type="date" [name]="'start-' + index"
+              [(ngModel)]="holding.periodStart" required />
+          </label>
+          <label>
+            {{ t('rw.periodEnd') }}
+            <input type="date" [name]="'end-' + index"
+              [(ngModel)]="holding.periodEnd" required />
+          </label>
+          <label>
+            {{ t('rw.initialValue') }}
+            <input [name]="'initial-' + index" [(ngModel)]="holding.initialValue"
+              inputmode="decimal" required />
+          </label>
+          <label>
+            {{ t('rw.finalValue') }}
+            <input [name]="'final-' + index" [(ngModel)]="holding.finalValue"
+              inputmode="decimal" required />
+          </label>
+          <label>
+            {{ t('rw.averageValue') }}
+            <input [name]="'average-' + index" [(ngModel)]="holding.averageValue"
+              inputmode="decimal" />
+          </label>
+          <label>
+            {{ t('rw.maximumValue') }}
+            <input [name]="'maximum-' + index" [(ngModel)]="holding.maximumValue"
+              inputmode="decimal" />
+          </label>
+          <label>
+            {{ t('rw.sourceHash') }}
+            <input [name]="'hash-' + index"
+              [(ngModel)]="holding.sourceDocumentHash" minlength="64"
+              maxlength="64" required />
+          </label>
+          <label>
+            {{ t('rw.sourceLocator') }}
+            <input [name]="'locator-' + index"
+              [(ngModel)]="holding.sourceLocator" required />
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" [name]="'preferential-' + index"
+              [(ngModel)]="holding.preferentialJurisdiction" />
+            {{ t('rw.preferential') }}
+          </label>
+        </div>
+        <button type="button" class="secondary" [disabled]="holdings.length === 1"
+          (click)="removeHolding(index)">
+          {{ t('rw.removeHolding') }}
+        </button>
+      </fieldset>
+    }
+    <button type="button" class="secondary" (click)="addHolding()">
+      {{ t('rw.addHolding') }}
+    </button>
+    <p class="scope-note">{{ t('rw.exclusions') }}</p>
+  </section>
+
+  <section class="panel" aria-labelledby="unitary-title">
+    <h2 id="unitary-title">{{ t('rw.unitaryTitle') }}</h2>
+    <label class="checkbox">
+      <input type="checkbox" name="relationshipEvidence"
+        [(ngModel)]="relationshipEvidence" />
+      {{ t('rw.unitaryEvidence') }}
+    </label>
+    @if (relationshipEvidence) {
+      <div class="fields">
+        <label>{{ t('rw.initialValue') }}
+          <input name="relationshipInitial" [(ngModel)]="relationshipInitialValue" />
+        </label>
+        <label>{{ t('rw.finalValue') }}
+          <input name="relationshipFinal" [(ngModel)]="relationshipFinalValue" />
+        </label>
+        <label>{{ t('rw.sourceHash') }}
+          <input name="relationshipHash" [(ngModel)]="relationshipSourceHash" />
+        </label>
+        <label>{{ t('rw.sourceLocator') }}
+          <input name="relationshipLocator" [(ngModel)]="relationshipSourceLocator" />
+        </label>
+      </div>
+    }
+    <p class="control">{{ t('rw.unitaryWarning') }}</p>
+  </section>
+
+  <button type="button" [disabled]="!canSubmit()" (click)="calculate()">
+    {{ busy() ? t('rw.calculating') : t('rw.compare') }}
+  </button>
+
+  @if (result(); as calculation) {
+    <section class="panel" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">{{ t('rw.comparisonTitle') }}</h2>
+      <div class="scenario-grid">
+        @for (scenario of calculation.scenarios; track scenario.scenarioId) {
+          <article [class.unavailable]="!scenario.available">
+            <h3>{{ scenario.label }}</h3>
+            <dl>
+              <div><dt>{{ t('rw.rows') }}</dt><dd>{{ scenario.summary.rowCount }}</dd></div>
+              <div><dt>{{ t('rw.initialValue') }}</dt><dd>{{ scenario.summary.initialValue }}</dd></div>
+              <div><dt>{{ t('rw.finalValue') }}</dt><dd>{{ scenario.summary.finalValue }}</dd></div>
+              <div><dt>IVAFE</dt><dd>{{ scenario.summary.ivafe.analytic }}</dd></div>
+            </dl>
+            @if (comparison(scenario.scenarioId); as difference) {
+              <p>{{ difference.explanation }}</p>
+              <p>Δ IVAFE {{ difference.ivafeDifference }} · Δ {{ t('rw.rows') }}
+                {{ difference.rowCountDifference }}</p>
+            }
+            <button type="button" [disabled]="!scenario.available"
+              (click)="chooseScenario(scenario.scenarioId)">
+              {{ t('rw.chooseScenario') }}
+            </button>
+          </article>
+        }
+      </div>
+    </section>
+
+    @if (selectedScenario) {
+      <section class="panel confirmation" aria-labelledby="confirmation-title">
+        <h2 id="confirmation-title">{{ t('rw.confirmationTitle') }}</h2>
+        <p><strong>{{ selectedScenario }}</strong></p>
+        <div class="fields">
+          <label>{{ t('rw.rationale') }}
+            <input name="selectionRationale" [(ngModel)]="selectionRationale" />
+          </label>
+          <label>{{ t('rw.sourceHash') }}
+            <input name="selectionHash" [(ngModel)]="selectionSourceHash" />
+          </label>
+          <label>{{ t('rw.sourceLocator') }}
+            <input name="selectionLocator" [(ngModel)]="selectionSourceLocator" />
+          </label>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" name="selectionConfirmed"
+            [(ngModel)]="selectionConfirmed" />
+          {{ t('rw.confirmExplicitly') }}
+        </label>
+        <button type="button" [disabled]="busy() || !selectionConfirmed"
+          (click)="calculate()">
+          {{ t('rw.confirmAndMap') }}
+        </button>
+      </section>
+    }
+
+    @if (calculation.blockers.length > 0) {
+      <section class="panel blockers">
+        <h2>{{ t('rw.blockersTitle') }}</h2>
+        <ul>
+          @for (blocker of calculation.blockers; track blocker.code + blocker.reference) {
+            <li>{{ blocker.code }} — {{ blocker.reference }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (calculation.formMapping.rows.length > 0) {
+      <section class="panel">
+        <h2>{{ t('rw.mappingTitle') }}</h2>
+        @for (row of calculation.formMapping.rows; track row.rowId) {
+          <h3>{{ row.rowId }}</h3>
+          <div class="table-wrap"><table><thead><tr>
+            <th>{{ t('rw.formPath') }}</th>
+            <th>{{ t('rw.analytic') }}</th>
+            <th>{{ t('rw.rounded') }}</th>
+          </tr></thead><tbody>
+            @for (field of row.fields; track field.path) {
+              <tr><td>{{ field.path }}</td><td>{{ field.analytic }}</td>
+                <td>{{ field.rounded }}</td></tr>
+            }
+          </tbody></table></div>
+        }
+      </section>
+    }
+  }
+
+  @if (statusKey(); as key) {
+    <p class="status" role="status">{{ t(key) }}</p>
+  }
+</section>

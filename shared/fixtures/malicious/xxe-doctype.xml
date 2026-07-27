@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE FlexQueryResponse [
+  <!ENTITY synthetic SYSTEM "file:///synthetic-forbidden-resource">
+]>
+<FlexQueryResponse>
+  <FlexStatements>
+    <FlexStatement>
+      <Trade transactionID="MAL-X-001" description="&synthetic;" />
+    </FlexStatement>
+  </FlexStatements>
+</FlexQueryResponse>

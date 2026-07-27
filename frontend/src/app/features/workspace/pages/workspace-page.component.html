@@ -1,0 +1,229 @@
+<!--
+  Purpose: Renders accessible memory-only workspace and portable-file controls.
+  Boundaries: Browser persistence, original broker intake, and server export are absent.
+-->
+<section *transloco="let t" aria-labelledby="workspace-title">
+  <a routerLink="/" class="back-link">{{ t('workspace.back') }}</a>
+  <p class="eyebrow">{{ t('workspace.eyebrow') }}</p>
+  <h1 id="workspace-title">{{ t('workspace.title') }}</h1>
+  <p class="intro">{{ t('workspace.intro') }}</p>
+  <p class="memory-note">{{ t('workspace.memoryLimitation') }}</p>
+
+  @if (!store.hasWorkspace()) {
+    <form class="panel" (ngSubmit)="createWorkspace()">
+      <h2>{{ t('workspace.createTitle') }}</h2>
+      <label for="tax-year">{{ t('workspace.taxYear') }}</label>
+      <input
+        id="tax-year"
+        name="taxYear"
+        [(ngModel)]="taxYear"
+        inputmode="numeric"
+        pattern="[0-9]{4}"
+        required
+      />
+      <label for="form-year">{{ t('workspace.formYear') }}</label>
+      <input
+        id="form-year"
+        name="formYear"
+        [(ngModel)]="formYear"
+        inputmode="numeric"
+        pattern="[0-9]{4}"
+        required
+      />
+      <label for="rule-set">{{ t('workspace.ruleSet') }}</label>
+      <input
+        id="rule-set"
+        name="ruleSet"
+        [(ngModel)]="ruleSetVersion"
+        readonly
+        required
+      />
+      <label for="broker">{{ t('workspace.broker') }}</label>
+      <select
+        id="broker"
+        name="broker"
+        [(ngModel)]="broker"
+        required
+      >
+        <option value="ibkr">Interactive Brokers</option>
+      </select>
+      <button type="submit">{{ t('workspace.createAction') }}</button>
+    </form>
+  } @else {
+    <section class="panel summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">{{ t('workspace.summaryTitle') }}</h2>
+      <dl>
+        <div>
+          <dt>{{ t('workspace.taxYear') }}</dt>
+          <dd>{{ store.workspace()?.taxYear }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('workspace.formYear') }}</dt>
+          <dd>{{ store.workspace()?.formYear }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('workspace.state') }}</dt>
+          <dd>{{ store.workspace()?.state }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('workspace.unsaved') }}</dt>
+          <dd>
+            {{
+              store.dirty()
+                ? t('workspace.unsavedYes')
+                : t('workspace.unsavedNo')
+            }}
+          </dd>
+        </div>
+      </dl>
+      <a class="document-action" routerLink="/intake">
+        {{ t('workspace.documentAction') }}
+        <span>{{ t('workspace.documentHint') }}</span>
+      </a>
+      <a class="document-action" routerLink="/reconciliation">
+        {{ t('workspace.reconciliationAction') }}
+        <span>{{ t('workspace.reconciliationHint') }}</span>
+      </a>
+      <a class="document-action" routerLink="/reference-data">
+        {{ t('workspace.referenceDataAction') }}
+        <span>{{ t('workspace.referenceDataHint') }}</span>
+      </a>
+      <a class="document-action" routerLink="/tax/rt">
+        {{ t('workspace.rtAction') }}
+        <span>{{ t('workspace.rtHint') }}</span>
+      </a>
+      <a class="document-action" routerLink="/tax/rm">
+        {{ t('workspace.rmAction') }}
+        <span>{{ t('workspace.rmHint') }}</span>
+      </a>
+      <a class="document-action" routerLink="/tax/rw">
+        {{ t('workspace.rwAction') }}
+        <span>{{ t('workspace.rwHint') }}</span>
+      </a>
+      <a class="document-action" routerLink="/workflow">
+        {{ t('workspace.workflowAction') }}
+        <span>{{ t('workspace.workflowHint') }}</span>
+      </a>
+      <a class="document-action" routerLink="/export">
+        {{ t('workspace.exportAction') }}
+        <span>{{ t('workspace.exportHint') }}</span>
+      </a>
+    </section>
+  }
+
+  <section class="panel" id="import-case" aria-labelledby="portable-title">
+    <h2 id="portable-title">{{ t('workspace.portableTitle') }}</h2>
+    <p>{{ t('workspace.portableIntro') }}</p>
+    <label for="passphrase">{{ t('workspace.passphrase') }}</label>
+    <input
+      id="passphrase"
+      name="passphrase"
+      type="password"
+      autocomplete="new-password"
+      [(ngModel)]="passphrase"
+    />
+
+    @if (store.hasWorkspace()) {
+      <label for="passphrase-confirm">
+        {{ t('workspace.passphraseConfirm') }}
+      </label>
+      <input
+        id="passphrase-confirm"
+        name="passphraseConfirm"
+        type="password"
+        autocomplete="new-password"
+        [(ngModel)]="passphraseConfirmation"
+      />
+      <button type="button" [disabled]="busy()" (click)="exportEncrypted()">
+        {{ t('workspace.exportEncrypted') }}
+      </button>
+
+      <div class="warning">
+        <label class="checkbox" for="clear-export">
+          <input
+            id="clear-export"
+            name="clearExport"
+            type="checkbox"
+            [(ngModel)]="clearExportConfirmed"
+          />
+          {{ t('workspace.clearWarning') }}
+        </label>
+        <button
+          type="button"
+          class="secondary"
+          [disabled]="busy() || !clearExportConfirmed"
+          (click)="exportClear()"
+        >
+          {{ t('workspace.exportClear') }}
+        </button>
+      </div>
+    }
+
+    <div class="file-actions">
+      <label class="file-action" for="import-file">
+        {{ t('workspace.importAction') }}
+      </label>
+      <input
+        id="import-file"
+        type="file"
+        accept=".ddmcase,.json,application/json"
+        [disabled]="busy()"
+        (change)="importSelected($event)"
+      />
+      <label class="file-action secondary" for="verify-file">
+        {{ t('workspace.verifyAction') }}
+      </label>
+      <input
+        id="verify-file"
+        type="file"
+        accept=".ddmcase,.json,application/json"
+        [disabled]="busy()"
+        (change)="verifySelected($event)"
+      />
+    </div>
+  </section>
+
+  @if (verified(); as result) {
+    <section class="verified" aria-live="polite">
+      <h2>{{ t('workspace.verifiedTitle') }}</h2>
+      <p>
+        {{ t('workspace.verifiedSummary', {
+          taxYear: result.taxYear,
+          formYear: result.formYear,
+          state: result.state
+        }) }}
+      </p>
+    </section>
+  }
+
+  @if (lastArtifactHash(); as hash) {
+    <p class="hash">
+      {{ t('workspace.downloadHash') }} <code>{{ hash }}</code>
+    </p>
+  }
+
+  @if (store.hasWorkspace()) {
+    <button type="button" class="danger" (click)="requestClear()">
+      {{ t('workspace.clearAction') }}
+    </button>
+  }
+
+  @if (clearRequested()) {
+    <section class="dialog" role="alertdialog" aria-labelledby="clear-title">
+      <h2 id="clear-title">{{ t('workspace.clearDialogTitle') }}</h2>
+      <p>{{ t('workspace.clearDialogBody') }}</p>
+      <div class="dialog-actions">
+        <button type="button" class="secondary" (click)="cancelClear()">
+          {{ t('workspace.clearCancel') }}
+        </button>
+        <button type="button" class="danger" (click)="confirmClear()">
+          {{ t('workspace.clearConfirm') }}
+        </button>
+      </div>
+    </section>
+  }
+
+  @if (statusKey(); as key) {
+    <p class="status" role="status">{{ t(key) }}</p>
+  }
+</section>

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "authority": "Banca d'Italia",
+  "sourceId": "bank-italy-rates-api-v1",
+  "sourceUrl": "https://tassidicambio.bancaditalia.it/terzevalute-wf-web/rest/v1.0/dailyTimeSeries?startDate=2025-01-02&endDate=2025-01-10&baseCurrencyIsoCode=USD&currencyIsoCode=EUR&lang=it",
+  "retrievedAt": "2026-07-25T16:35:00Z",
+  "datasetSha256": "25d40dc08f6c73ac292d24b2dbd752bf52cfd85f1479b7ed784a1daff477f706",
+  "notice": "Small public reproducibility snapshot. The importer retrieves complete explicit annual series; rates are foreign-currency units per one euro.",
+  "rates": [
+    {
+      "baseCurrency": "EUR",
+      "quoteCurrency": "USD",
+      "referenceDate": "2025-01-02",
+      "rate": "1.0321",
+      "sourceId": "bank-italy-rates-api-v1",
+      "datasetSha256": "25d40dc08f6c73ac292d24b2dbd752bf52cfd85f1479b7ed784a1daff477f706"
+    },
+    {
+      "baseCurrency": "EUR",
+      "quoteCurrency": "USD",
+      "referenceDate": "2025-01-03",
+      "rate": "1.0299",
+      "sourceId": "bank-italy-rates-api-v1",
+      "datasetSha256": "25d40dc08f6c73ac292d24b2dbd752bf52cfd85f1479b7ed784a1daff477f706"
+    },
+    {
+      "baseCurrency": "EUR",
+      "quoteCurrency": "USD",
+      "referenceDate": "2025-01-06",
+      "rate": "1.0426",
+      "sourceId": "bank-italy-rates-api-v1",
+      "datasetSha256": "25d40dc08f6c73ac292d24b2dbd752bf52cfd85f1479b7ed784a1daff477f706"
+    },
+    {
+      "baseCurrency": "EUR",
+      "quoteCurrency": "USD",
+      "referenceDate": "2025-01-07",
+      "rate": "1.0393",
+      "sourceId": "bank-italy-rates-api-v1",
+      "datasetSha256": "25d40dc08f6c73ac292d24b2dbd752bf52cfd85f1479b7ed784a1daff477f706"
+    },
+    {
+      "baseCurrency": "EUR",
+      "quoteCurrency": "USD",
+      "referenceDate": "2025-01-08",
+      "rate": "1.0286",
+      "sourceId": "bank-italy-rates-api-v1",
+      "datasetSha256": "25d40dc08f6c73ac292d24b2dbd752bf52cfd85f1479b7ed784a1daff477f706"
+    },
+    {
+      "baseCurrency": "EUR",
+      "quoteCurrency": "USD",
+      "referenceDate": "2025-01-09",
+      "rate": "1.0305",
+      "sourceId": "bank-italy-rates-api-v1",
+      "datasetSha256": "25d40dc08f6c73ac292d24b2dbd752bf52cfd85f1479b7ed784a1daff477f706"
+    },
+    {
+      "baseCurrency": "EUR",
+      "quoteCurrency": "USD",
+      "referenceDate": "2025-01-10",
+      "rate": "1.0304",
+      "sourceId": "bank-italy-rates-api-v1",
+      "datasetSha256": "25d40dc08f6c73ac292d24b2dbd752bf52cfd85f1479b7ed784a1daff477f706"
+    }
+  ]
+}

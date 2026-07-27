@@ -1,0 +1,36 @@
+{
+  "case": {
+    "magic": "DICHIARO_DA_ME_CASE",
+    "formatVersion": "1.0.0",
+    "payloadKind": "case",
+    "encryption": {
+      "algorithm": "AES-256-GCM",
+      "nonceBase64": "AAAAAAAAAAAAAAAA",
+      "tagLengthBits": 128,
+      "kdf": {
+        "name": "PBKDF2-HMAC-SHA-256",
+        "iterations": 600000,
+        "saltBase64": "AAAAAAAAAAAAAAAAAAAAAA=="
+      },
+      "ciphertextBase64": "c3ludGhldGlj",
+      "authenticationTagBase64": "AAAAAAAAAAAAAAAAAAAAAA=="
+    }
+  },
+  "state": {
+    "magic": "DICHIARO_DA_ME_STATE",
+    "formatVersion": "1.0.0",
+    "payloadKind": "state",
+    "encryption": {
+      "algorithm": "AES-256-GCM",
+      "nonceBase64": "AAAAAAAAAAAAAAAA",
+      "tagLengthBits": 128,
+      "kdf": {
+        "name": "PBKDF2-HMAC-SHA-256",
+        "iterations": 600000,
+        "saltBase64": "AAAAAAAAAAAAAAAAAAAAAA=="
+      },
+      "ciphertextBase64": "c3ludGhldGlj",
+      "authenticationTagBase64": "AAAAAAAAAAAAAAAAAAAAAA=="
+    }
+  }
+}

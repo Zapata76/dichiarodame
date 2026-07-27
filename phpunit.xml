@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Purpose: Runs the synthetic backend and quality-tool test suites.
+  Boundaries: Tests must not require real fiscal data or external services.
+-->
+<phpunit
+  bootstrap="vendor/autoload.php"
+  colors="true"
+  failOnRisky="true"
+  failOnWarning="true"
+  stopOnError="false"
+>
+  <coverage processUncoveredFiles="true">
+    <include>
+      <directory suffix=".php">backend/src</directory>
+    </include>
+  </coverage>
+  <testsuites>
+    <testsuite name="Dichiaro da me">
+      <directory>backend/tests</directory>
+    </testsuite>
+  </testsuites>
+</phpunit>

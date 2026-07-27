@@ -1,0 +1,14 @@
+# Purpose: Applies strict static analysis to PHP 7.4-compatible source and tests.
+# Boundaries: The configured PHP version is the compatibility floor from the SRS.
+parameters:
+    level: 9
+    phpVersion: 70433
+    paths:
+        - backend/src
+        - backend/tests
+        - scripts/lib
+    tmpDir: .build/phpstan
+    checkMissingIterableValueType: true
+    treatPhpDocTypesAsCertain: true
+    parallel:
+        maximumNumberOfProcesses: 1

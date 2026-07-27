@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "taxYear": "2025",
+  "formYear": "2026",
+  "ruleSetVersion": "it-2025-pf2026.0.2.0",
+  "sources": [
+    {
+      "id": "bank-italy-rates-api-v1",
+      "document": "Tassi di Cambio REST API versione 1.0",
+      "pageOrSection": "Pages 1, 3 and 9",
+      "url": "https://www.bancaditalia.it/compiti/operazioni-cambi/Nuove_Istruzioni_tecnico-operative.pdf"
+    },
+    {
+      "id": "tuir-art9-comma2",
+      "document": "DPR 22 dicembre 1986 n. 917 - TUIR",
+      "pageOrSection": "Article 9, paragraph 2",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn%3Anir%3Apresidente.repubblica%3Adecreto%3A1986-12-22%3B917~art9="
+    },
+    {
+      "id": "tuir-art67",
+      "document": "DPR 22 dicembre 1986 n. 917 - TUIR",
+      "pageOrSection": "Article 67, financial miscellaneous income",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn%3Anir%3Apresidente.repubblica%3Adecreto%3A1986-12-22%3B917~art67="
+    },
+    {
+      "id": "tuir-art68",
+      "document": "DPR 22 dicembre 1986 n. 917 - TUIR",
+      "pageOrSection": "Article 68, taxable basis and inherent costs",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn%3Anir%3Apresidente.repubblica%3Adecreto%3A1986-12-22%3B917~art68="
+    },
+    {
+      "id": "redditi-pf-2026-rt",
+      "document": "Redditi PF 2026 - Istruzioni Fascicolo 2",
+      "pageOrSection": "Quadro RT, pages 31-41; Section II-A and II-B",
+      "url": "https://infoprecompilata.agenziaentrate.gov.it/portale/quadro-rt"
+    }
+  ]
+}

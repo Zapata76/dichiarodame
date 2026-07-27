@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dichiarodame.invalid/schemas/ddmstate.schema.json",
+  "title": "Dichiaro da me portable continuity state",
+  "$ref": "#/$defs/EncryptedEnvelope",
+  "$defs": {
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "Year": {
+      "type": "string",
+      "pattern": "^\\d{4}$"
+    },
+    "Base64": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+    },
+    "WorkspaceRecord": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "Integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "contentSha256"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "SHA-256"
+        },
+        "contentSha256": {
+          "$ref": "#/$defs/Sha256"
+        }
+      }
+    },
+    "Encryption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "nonceBase64",
+        "tagLengthBits",
+        "kdf",
+        "ciphertextBase64",
+        "authenticationTagBase64"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "AES-256-GCM"
+        },
+        "nonceBase64": {
+          "$ref": "#/$defs/Base64"
+        },
+        "tagLengthBits": {
+          "const": 128
+        },
+        "kdf": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "iterations",
+            "saltBase64"
+          ],
+          "properties": {
+            "name": {
+              "const": "PBKDF2-HMAC-SHA-256"
+            },
+            "iterations": {
+              "type": "integer",
+              "minimum": 100000,
+              "maximum": 2000000
+            },
+            "saltBase64": {
+              "$ref": "#/$defs/Base64"
+            }
+          }
+        },
+        "ciphertextBase64": {
+          "$ref": "#/$defs/Base64"
+        },
+        "authenticationTagBase64": {
+          "$ref": "#/$defs/Base64"
+        }
+      }
+    },
+    "EncryptedEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "magic",
+        "formatVersion",
+        "payloadKind",
+        "encryption"
+      ],
+      "properties": {
+        "magic": {
+          "const": "DICHIARO_DA_ME_STATE"
+        },
+        "formatVersion": {
+          "const": "1.0.0"
+        },
+        "payloadKind": {
+          "const": "state"
+        },
+        "encryption": {
+          "$ref": "#/$defs/Encryption"
+        }
+      }
+    },
+    "Header": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "magic",
+        "formatVersion",
+        "schemaVersion",
+        "payloadKind"
+      ],
+      "properties": {
+        "magic": {
+          "const": "DICHIARO_DA_ME_STATE"
+        },
+        "formatVersion": {
+          "const": "1.0.0"
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "payloadKind": {
+          "const": "state"
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "header",
+        "sourceCaseManifestHash",
+        "taxYear",
+        "openTaxLots",
+        "openPositions",
+        "cashCarryForward",
+        "unusedCapitalLosses",
+        "rwOpeningValues",
+        "pendingTransfers",
+        "unsupportedItemsToCarry",
+        "ruleSetReference",
+        "integrity"
+      ],
+      "properties": {
+        "header": {
+          "$ref": "#/$defs/Header"
+        },
+        "sourceCaseManifestHash": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "taxYear": {
+          "$ref": "#/$defs/Year"
+        },
+        "openTaxLots": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/TaxLot"
+          }
+        },
+        "openPositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkspaceRecord"
+          }
+        },
+        "cashCarryForward": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkspaceRecord"
+          }
+        },
+        "unusedCapitalLosses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkspaceRecord"
+          }
+        },
+        "rwOpeningValues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkspaceRecord"
+          }
+        },
+        "pendingTransfers": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/TransferLink"
+          }
+        },
+        "unsupportedItemsToCarry": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WorkspaceRecord"
+          }
+        },
+        "ruleSetReference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "integrity": {
+          "$ref": "#/$defs/Integrity"
+        }
+      }
+    }
+  }
+}

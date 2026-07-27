@@ -1,0 +1,63 @@
+<!-- Purpose: Renders adjustment intent and immutable evidence without applying calculations. -->
+<section *transloco="let t" class="panel" aria-labelledby="adjustments-title">
+  <h2 id="adjustments-title">{{ t('reconciliation.adjustmentsTitle') }}</h2>
+  <p>{{ t('reconciliation.adjustmentsHelp') }}</p>
+  <div class="adjustment-form">
+    <label>
+      {{ t('reconciliation.target') }}
+      <select name="adjustmentTarget" [(ngModel)]="target">
+        <option value="">{{ t('reconciliation.selectTarget') }}</option>
+        @for (event of events(); track event.fingerprint) {
+          <option [value]="event.fingerprint">
+            {{ event.eventType }} ·
+            {{ event.tradeDate ?? event.paymentDate ?? event.snapshotDate }}
+          </option>
+        }
+      </select>
+    </label>
+    <label>
+      {{ t('reconciliation.field') }}
+      <select name="adjustmentField" [(ngModel)]="field">
+        <option value="quantity">{{ t('reconciliation.quantity') }}</option>
+        <option value="amount">{{ t('reconciliation.amount') }}</option>
+      </select>
+    </label>
+    <label>
+      {{ t('reconciliation.before') }}
+      <input name="adjustmentBefore" [(ngModel)]="before" inputmode="decimal" />
+    </label>
+    <label>
+      {{ t('reconciliation.after') }}
+      <input name="adjustmentAfter" [(ngModel)]="after" inputmode="decimal" />
+    </label>
+    <label class="reason">
+      {{ t('reconciliation.reason') }}
+      <textarea name="adjustmentReason" [(ngModel)]="reason" rows="2"></textarea>
+    </label>
+    <button type="button" class="secondary" (click)="add()">
+      {{ t('reconciliation.addAdjustment') }}
+    </button>
+  </div>
+
+  @if (adjustments().length > 0) {
+    <ul class="adjustments">
+      @for (adjustment of adjustments(); track adjustment.adjustmentId) {
+        <li>
+          <div>
+            <strong>{{ adjustment.impact.field }}</strong>
+            {{ adjustment.impact.before }} → {{ adjustment.impact.after }}
+            <p>{{ adjustment.reason }}</p>
+            <code>{{ adjustment.targetFingerprint }}</code>
+          </div>
+          <button
+            type="button"
+            class="quiet"
+            (click)="removeRequested.emit(adjustment.adjustmentId)"
+          >
+            {{ t('reconciliation.revertAdjustment') }}
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</section>

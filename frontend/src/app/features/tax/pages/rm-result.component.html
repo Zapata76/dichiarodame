@@ -1,0 +1,148 @@
+<!--
+  Purpose: Renders calculation-only RM output received from the parent page.
+  Boundaries: No controls, request composition, persistence, or remote content.
+-->
+<ng-container *transloco="let t">
+  <section class="panel" aria-labelledby="totals-title">
+    <h2 id="totals-title">{{ t('rm.totalsTitle') }}</h2>
+    <dl class="totals">
+      <div>
+        <dt>{{ t('rm.grossIncome') }}</dt>
+        <dd>{{ amount('grossIncome') }} EUR</dd>
+      </div>
+      <div>
+        <dt>{{ t('rm.foreignWithholding') }}</dt>
+        <dd>{{ amount('foreignWithholding') }} EUR</dd>
+      </div>
+      <div>
+        <dt>{{ t('rm.substituteTax') }}</dt>
+        <dd>{{ amount('substituteTax') }} EUR</dd>
+      </div>
+    </dl>
+    <p class="control">{{ t('rm.grossBaseNote') }}</p>
+  </section>
+
+  <section class="panel" aria-labelledby="groups-title">
+    <h2 id="groups-title">{{ t('rm.groupsTitle') }}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>{{ t('rm.classification') }}</th>
+            <th>{{ t('rm.stateCode') }}</th>
+            <th>{{ t('rm.grossIncome') }}</th>
+            <th>{{ t('rm.substituteTax') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (group of calculation.totals.groups; track group.groupKey) {
+            <tr>
+              <td>{{ group.category }}</td>
+              <td>{{ group.stateCode }}</td>
+              <td>{{ group.amounts['grossIncome'].analytic }}</td>
+              <td>{{ group.amounts['substituteTax'].analytic }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  @if (calculation.totals.controls.length > 0) {
+    <section class="panel" aria-labelledby="comparisons-title">
+      <h2 id="comparisons-title">{{ t('rm.comparisonsTitle') }}</h2>
+      @for (control of calculation.totals.controls; track control.controlId) {
+        <div class="control-comparison">
+          <strong>{{ control.reportType }} · {{ control.status }}</strong>
+          <span>
+            {{ control.analyticAmount }} / {{ control.controlAmount }} EUR
+            · Δ {{ control.difference }}
+          </span>
+          <span>{{ control.roundingExplanation }}</span>
+        </div>
+      }
+    </section>
+  }
+
+  <section class="panel" aria-labelledby="operations-title">
+    <h2 id="operations-title">{{ t('rm.operationsTitle') }}</h2>
+    @for (
+      operation of calculation.operations;
+      track operation.incomeFingerprint
+    ) {
+      <details>
+        <summary>
+          {{ operation.paymentDate }} · {{ operation.category }} ·
+          {{ operation.status }}
+        </summary>
+        <dl class="operation">
+          <div>
+            <dt>{{ t('rm.grossIncome') }}</dt>
+            <dd>{{ operationAmount(operation, 'grossIncome') }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('rm.foreignWithholding') }}</dt>
+            <dd>{{ operationAmount(operation, 'foreignWithholding') }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('rm.substituteTax') }}</dt>
+            <dd>{{ operationAmount(operation, 'substituteTax') }}</dd>
+          </div>
+        </dl>
+        <p class="lineage">
+          {{ t('rm.rules') }}:
+          <code>{{ operation.lineage.ruleIds.join(', ') }}</code><br />
+          {{ t('rm.rates') }}:
+          <code>{{ operation.lineage.rateSnapshotIds.join(', ') || 'EUR' }}</code><br />
+          {{ t('rm.inputs') }}:
+          <code>{{ operation.lineage.inputFingerprints.join(', ') }}</code>
+        </p>
+        @if (operation.finding) {
+          <p class="blocked">{{ operation.finding.code }}</p>
+        }
+      </details>
+    }
+  </section>
+
+  @if (calculation.blockers.length > 0) {
+    <section class="panel blockers" aria-labelledby="blockers-title">
+      <h2 id="blockers-title">{{ t('rm.blockersTitle') }}</h2>
+      <ul>
+        @for (blocker of calculation.blockers; track blocker.code + blocker.reference) {
+          <li>{{ blocker.code }} — <code>{{ blocker.reference }}</code></li>
+        }
+      </ul>
+    </section>
+  }
+
+  <section class="panel" aria-labelledby="mapping-title">
+    <h2 id="mapping-title">{{ t('rm.mappingTitle') }}</h2>
+    @for (row of calculation.formMapping.rows; track row.rowId) {
+      <h3>
+        {{ row.rowId }} · {{ row.typeCode ?? '—' }} ·
+        {{ row.stateCode ?? '—' }}
+      </h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ t('rm.formPath') }}</th>
+              <th>{{ t('rm.analytic') }}</th>
+              <th>{{ t('rm.rounded') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (field of row.fields; track field.path) {
+              <tr>
+                <td>{{ field.path }}</td>
+                <td>{{ field.analytic }}</td>
+                <td>{{ field.rounded }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+    <p class="scope-note">{{ t('rm.mappingNote') }}</p>
+  </section>
+</ng-container>

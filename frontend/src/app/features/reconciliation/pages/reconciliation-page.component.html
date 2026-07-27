@@ -1,0 +1,205 @@
+<!--
+  Purpose: Renders explicit reconciliation inputs and inspectable, local-session evidence.
+  Boundaries: No original document bytes, hidden strategy, or server workspace identifier is rendered.
+-->
+<section *transloco="let t" aria-labelledby="reconciliation-title">
+  <a routerLink="/workspace" class="back-link">{{ t('reconciliation.back') }}</a>
+  <p class="eyebrow">{{ t('reconciliation.eyebrow') }}</p>
+  <h1 id="reconciliation-title">{{ t('reconciliation.title') }}</h1>
+  <p class="intro">{{ t('reconciliation.intro') }}</p>
+  <p class="privacy-note">{{ t('reconciliation.privacy') }}</p>
+
+  @if (!store.hasWorkspace()) {
+    <section class="panel" role="alert">
+      <h2>{{ t('reconciliation.noWorkspaceTitle') }}</h2>
+      <p>{{ t('reconciliation.noWorkspaceBody') }}</p>
+      <a class="primary-link" routerLink="/workspace">
+        {{ t('reconciliation.openWorkspace') }}
+      </a>
+    </section>
+  } @else {
+    <section class="panel" aria-labelledby="input-title">
+      <div class="panel-heading">
+        <div>
+          <h2 id="input-title">{{ t('reconciliation.inputTitle') }}</h2>
+          <p>{{ t('reconciliation.inputHelp') }}</p>
+        </div>
+        <span class="event-count">
+          {{ t('reconciliation.eventCount', {
+            count: store.workspace()?.canonicalEvents?.length ?? 0
+          }) }}
+        </span>
+      </div>
+
+      <fieldset>
+        <legend>{{ t('reconciliation.positionsTitle') }}</legend>
+        @for (row of positions; track $index) {
+          <div class="balance-row">
+            <label>
+              {{ t('reconciliation.scope') }}
+              <input
+                [name]="'position-scope-' + $index"
+                [(ngModel)]="row.scopeId"
+                required
+              />
+            </label>
+            <label>
+              {{ t('reconciliation.instrument') }}
+              <input
+                [name]="'position-instrument-' + $index"
+                [(ngModel)]="row.instrumentId"
+                required
+              />
+            </label>
+            <label>
+              {{ t('reconciliation.opening') }}
+              <input
+                [name]="'position-opening-' + $index"
+                [(ngModel)]="row.opening"
+                inputmode="decimal"
+                required
+              />
+            </label>
+            <label>
+              {{ t('reconciliation.closing') }}
+              <input
+                [name]="'position-closing-' + $index"
+                [(ngModel)]="row.closing"
+                inputmode="decimal"
+                required
+              />
+            </label>
+            <button type="button" class="quiet" (click)="removePosition($index)">
+              {{ t('reconciliation.removeRow') }}
+            </button>
+          </div>
+        }
+        <button type="button" class="secondary" (click)="addPosition()">
+          {{ t('reconciliation.addPosition') }}
+        </button>
+      </fieldset>
+
+      <fieldset>
+        <legend>{{ t('reconciliation.cashTitle') }}</legend>
+        @for (row of cashBalances; track $index) {
+          <div class="balance-row cash-row">
+            <label>
+              {{ t('reconciliation.scope') }}
+              <input
+                [name]="'cash-scope-' + $index"
+                [(ngModel)]="row.scopeId"
+                required
+              />
+            </label>
+            <label>
+              {{ t('reconciliation.currency') }}
+              <input
+                [name]="'cash-currency-' + $index"
+                [(ngModel)]="row.currency"
+                minlength="3"
+                maxlength="3"
+                required
+              />
+            </label>
+            <label>
+              {{ t('reconciliation.opening') }}
+              <input
+                [name]="'cash-opening-' + $index"
+                [(ngModel)]="row.opening"
+                inputmode="decimal"
+                required
+              />
+            </label>
+            <label>
+              {{ t('reconciliation.closing') }}
+              <input
+                [name]="'cash-closing-' + $index"
+                [(ngModel)]="row.closing"
+                inputmode="decimal"
+                required
+              />
+            </label>
+            <button type="button" class="quiet" (click)="removeCash($index)">
+              {{ t('reconciliation.removeRow') }}
+            </button>
+          </div>
+        }
+        <button type="button" class="secondary" (click)="addCash()">
+          {{ t('reconciliation.addCash') }}
+        </button>
+      </fieldset>
+
+      <div class="mechanics">
+        <label>
+          {{ t('reconciliation.quantityTolerance') }}
+          <input
+            name="quantityTolerance"
+            [(ngModel)]="quantityTolerance"
+            inputmode="decimal"
+            required
+          />
+        </label>
+        <label>
+          {{ t('reconciliation.cashTolerance') }}
+          <input
+            name="cashTolerance"
+            [(ngModel)]="cashTolerance"
+            inputmode="decimal"
+            required
+          />
+        </label>
+        <label>
+          {{ t('reconciliation.lotOrder') }}
+          <select name="lotOrder" [(ngModel)]="lotOrder">
+            <option value="oldest_first">
+              {{ t('reconciliation.oldestFirst') }}
+            </option>
+            <option value="newest_first">
+              {{ t('reconciliation.newestFirst') }}
+            </option>
+          </select>
+        </label>
+        <label>
+          {{ t('reconciliation.costScale') }}
+          <input
+            name="costScale"
+            [(ngModel)]="costScale"
+            inputmode="numeric"
+            pattern="(?:[0-9]|1[0-8])"
+            required
+          />
+        </label>
+        <label>
+          {{ t('reconciliation.rounding') }}
+          <select name="rounding" [(ngModel)]="rounding">
+            <option value="half_up">{{ t('reconciliation.halfUp') }}</option>
+            <option value="truncate">{{ t('reconciliation.truncate') }}</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="mechanics-note">{{ t('reconciliation.mechanicsNote') }}</p>
+      <button type="button" [disabled]="busy() || !canRun()" (click)="run()">
+        {{ busy() ? t('reconciliation.running') : t('reconciliation.run') }}
+      </button>
+      @if (!canRun()) {
+        <p class="state-note">{{ t('reconciliation.cannotRun') }}</p>
+      }
+    </section>
+
+    <ddm-reconciliation-adjustments
+      [events]="store.workspace()?.canonicalEvents ?? []"
+      [adjustments]="store.workspace()?.adjustments ?? []"
+      (addRequested)="addAdjustment($event)"
+      (removeRequested)="removeAdjustment($event)"
+    />
+  }
+
+  @if (statusKey(); as key) {
+    <p class="status" role="status" aria-live="polite">{{ t(key) }}</p>
+  }
+
+  @if (result(); as output) {
+    <ddm-reconciliation-results [result]="output" />
+  }
+</section>

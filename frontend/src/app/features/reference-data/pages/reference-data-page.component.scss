@@ -1,0 +1,206 @@
+/**
+ * Purpose: Styles governed source evidence and rate snapshots as responsive local UI.
+ * Boundaries:
+ * - Uses bundled CSS only and conveys fallback/blocking states with text.
+ */
+.back-link,
+.sources a {
+  color: #3c6255;
+}
+
+.eyebrow {
+  margin-top: 2rem;
+  color: #3c6255;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1;
+}
+
+.intro,
+.privacy-note {
+  max-width: 52rem;
+  line-height: 1.6;
+}
+
+.privacy-note,
+.scope-note {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #3c6255;
+  background: #ebe7dc;
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0;
+  padding: 1.25rem;
+  border: 1px solid #c8c2b4;
+  border-radius: 0.5rem;
+  background: #fffdf8;
+}
+
+.panel h2,
+.panel p {
+  margin: 0;
+}
+
+.evidence,
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+}
+
+.evidence {
+  margin: 0;
+}
+
+.evidence div {
+  padding: 0.75rem;
+  background: #f2eee5;
+}
+
+.evidence dt {
+  color: #665e52;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.evidence dd {
+  margin: 0.3rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.55rem;
+  border: 1px solid #777066;
+  border-radius: 0.25rem;
+  font: inherit;
+}
+
+.checkbox {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.checkbox input {
+  width: auto;
+  min-height: auto;
+}
+
+.reason {
+  grid-column: 1 / -1;
+}
+
+button,
+.primary-link {
+  width: fit-content;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid #24483d;
+  border-radius: 0.25rem;
+  color: #fff;
+  background: #3c6255;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button.quiet {
+  min-height: 2.2rem;
+  padding: 0.35rem 0.55rem;
+  color: #24483d;
+  background: transparent;
+}
+
+.sources {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.sources li {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.sources span {
+  color: #665e52;
+  font-size: 0.88rem;
+}
+
+.hash,
+code {
+  overflow-wrap: anywhere;
+}
+
+code {
+  font-size: 0.74rem;
+}
+
+.blocked,
+.finding {
+  padding: 1rem;
+  border-left: 4px solid #b14d2b;
+  background: #fff4e8;
+}
+
+.finding {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 0.65rem;
+  border-bottom: 1px solid #d8d2c5;
+  text-align: left;
+}
+
+th {
+  color: #3c6255;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.status {
+  padding: 0.9rem 1rem;
+  border-left: 4px solid #3c6255;
+  background: #dce8df;
+  font-weight: 700;
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dichiarodame.invalid/schemas/value-objects.schema.json",
+  "title": "Dichiaro da me canonical value objects",
+  "description": "Financial values are JSON strings and never binary floating-point numbers.",
+  "$defs": {
+    "Decimal": {
+      "type": "string",
+      "pattern": "^(?!-0$)-?(?:0|[1-9][0-9]*)(?:\\.[0-9]*[1-9])?$"
+    },
+    "Currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "Money": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "currency": {
+          "$ref": "#/$defs/Currency"
+        }
+      }
+    },
+    "Quantity": {
+      "$ref": "#/$defs/Decimal"
+    },
+    "ExchangeRateValue": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Decimal"
+        },
+        {
+          "pattern": "^(?:0\\.[0-9]*[1-9]|[1-9][0-9]*(?:\\.[0-9]*[1-9])?)$"
+        }
+      ]
+    },
+    "Percentage": {
+      "$ref": "#/$defs/Decimal",
+      "description": "A canonical decimal percentage additionally range-checked by domain constructors."
+    }
+  }
+}

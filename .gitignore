@@ -1,0 +1,53 @@
+# Purpose: Excludes dependencies, build output, local configuration, and user-owned fiscal files.
+
+# Dependencies and build output
+/node_modules/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/coverage/
+/frontend/.angular/
+/vendor/
+/.build/
+/artifacts/
+/coverage/
+.phpunit.result.cache
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets
+/docs/
+.env
+.env.*
+!.env.example
+auth.json
+phpunit.xml.local
+
+# Runtime and logs
+*.log
+*.pid
+/tmp/
+/var/
+
+# User-owned documents and exports
+*.ddmcase
+*.ddmstate
+*.csv
+*.tsv
+*.xml
+*.xlsx
+*.xls
+*.pdf
+*.zip
+*.ofx
+*.qfx
+
+# Explicitly retain repository configuration and reviewed synthetic fixtures.
+!/phpcs.xml
+!/phpunit.xml
+!shared/fixtures/malicious/**/*.csv
+!shared/fixtures/malicious/**/*.xml

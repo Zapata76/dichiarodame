@@ -1,0 +1,79 @@
+{
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "taxYear": "2025",
+    "formYear": "2026",
+    "formModel": "RedditiPf2026",
+    "version": "it-2025-pf2026.0.1.0",
+    "status": "validated",
+    "releasedAt": null,
+    "fallbackPolicy": {
+      "name": "previous_official_rate",
+      "maximumPreviousDays": "7"
+    },
+    "rules": [
+      {
+        "id": "FX-OFFICIAL-001",
+        "algorithm": "Resolve an attributed official observation or expose the fallback.",
+        "sourceIds": [
+          "bank-italy-rates-api-v1"
+        ],
+        "test": "SyntheticReferenceRateContract"
+      }
+    ],
+    "sourceCatalog": [
+      {
+        "id": "bank-italy-rates-api-v1",
+        "document": "Official public exchange-rate API",
+        "pageOrSection": "Daily time series",
+        "url": "https://www.bancaditalia.it/example"
+      }
+    ],
+    "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "request": {
+    "schemaVersion": "1.0.0",
+    "taxYear": "2025",
+    "formYear": "2026",
+    "ruleSetVersion": "it-2025-pf2026.0.1.0",
+    "requests": [
+      {
+        "requestId": "rate.synthetic.1",
+        "date": "2025-01-04",
+        "baseCurrency": "EUR",
+        "quoteCurrency": "USD",
+        "manualAdjustment": null
+      }
+    ]
+  },
+  "response": {
+    "schemaVersion": "1.0.0",
+    "status": "complete",
+    "taxYear": "2025",
+    "formYear": "2026",
+    "ruleSetVersion": "it-2025-pf2026.0.1.0",
+    "ruleSetManifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "results": [
+      {
+        "requestId": "rate.synthetic.1",
+        "status": "resolved",
+        "snapshot": {
+          "schemaVersion": "1.0.0",
+          "snapshotId": "rate.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "baseCurrency": "EUR",
+          "datasetSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "effectiveDate": "2025-01-03",
+          "fallbackApplied": true,
+          "fallbackPolicy": "previous_official_rate",
+          "manualReason": null,
+          "quoteCurrency": "USD",
+          "rate": "1.2345",
+          "requestedDate": "2025-01-04",
+          "ruleSetVersion": "it-2025-pf2026.0.1.0",
+          "sourceId": "bank-italy-rates-api-v1"
+        },
+        "finding": null
+      }
+    ]
+  }
+}

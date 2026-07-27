@@ -1,0 +1,29 @@
+{
+  "name": "dichiarodame",
+  "version": "0.1.0-alpha.0",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=20.19.0 <25",
+    "npm": ">=10 <12"
+  },
+  "scripts": {
+    "build": "npm run build --workspace frontend",
+    "accessibility:check": "npm run accessibility:check --workspace frontend",
+    "benchmark:intake": "npm run benchmark:intake --workspace frontend",
+    "contracts:check": "npm run contracts:check --workspace frontend",
+    "e2e": "npm run e2e --workspace frontend",
+    "i18n:check": "npm run i18n:check --workspace frontend",
+    "lint": "npm run lint --workspace frontend",
+    "privacy:browser-storage": "npm run privacy:browser-storage --workspace frontend",
+    "privacy:cookies": "npm run privacy:cookies --workspace frontend",
+    "privacy:network": "npm run privacy:network --workspace frontend",
+    "security:runtime": "npm run security:runtime --workspace frontend",
+    "security:corpus": "npm run security:corpus --workspace frontend",
+    "start": "npm run start --workspace frontend --",
+    "test": "npm run test --workspace frontend"
+  },
+  "license": "AGPL-3.0-only"
+}

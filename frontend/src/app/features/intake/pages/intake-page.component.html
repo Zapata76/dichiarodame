@@ -1,0 +1,113 @@
+<!--
+  Purpose: Renders local IBKR selection, evidence checklist, and unsupported registry.
+  Boundaries: Selected names are transient UI labels; source bytes never enter the DOM.
+-->
+<section *transloco="let t" aria-labelledby="intake-title">
+  <a routerLink="/workspace" class="back-link">{{ t('intake.back') }}</a>
+  <p class="eyebrow">{{ t('intake.eyebrow') }}</p>
+  <h1 id="intake-title">{{ t('intake.title') }}</h1>
+  <p class="intro">{{ t('intake.intro') }}</p>
+  <p class="privacy-note">{{ t('intake.privacy') }}</p>
+
+  @if (!store.hasWorkspace()) {
+    <section class="panel" role="alert">
+      <h2>{{ t('intake.noWorkspaceTitle') }}</h2>
+      <p>{{ t('intake.noWorkspaceBody') }}</p>
+      <a class="primary-link" routerLink="/workspace">
+        {{ t('intake.createWorkspace') }}
+      </a>
+    </section>
+  } @else {
+    <section class="panel" aria-labelledby="select-title">
+      <h2 id="select-title">{{ t('intake.selectTitle') }}</h2>
+      <p>{{ t('intake.selectHelp') }}</p>
+      <input
+        id="broker-files"
+        type="file"
+        multiple
+        accept=".csv,.xml,.zip,.pdf,text/csv,application/xml,text/xml,application/zip,application/pdf"
+        [disabled]="busy() || !canSelect()"
+        (change)="selectFiles($event)"
+      />
+      <label class="file-action" for="broker-files">
+        {{ t('intake.selectAction') }}
+      </label>
+      @if (!canSelect()) {
+        <p class="state-note">{{ t('intake.stateBlocked') }}</p>
+      }
+    </section>
+
+    <section class="panel" aria-labelledby="checklist-title">
+      <h2 id="checklist-title">{{ t('intake.checklistTitle') }}</h2>
+      <p>{{ t('intake.checklistHelp') }}</p>
+      <ul class="checklist">
+        @for (item of checklist(); track item.checklistId) {
+          <li [class.present]="item.present">
+            <span aria-hidden="true">{{ item.present ? '✓' : '○' }}</span>
+            <span>{{ t('intake.checklist.' + item.checklistId) }}</span>
+            <small>
+              {{
+                item.required
+                  ? t('intake.required')
+                  : t('intake.optional')
+              }}
+              ·
+              {{
+                item.present
+                  ? t('intake.present')
+                  : t('intake.missing')
+              }}
+            </small>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (summaries().length > 0) {
+    <section class="panel" aria-labelledby="result-title" aria-live="polite">
+      <h2 id="result-title">{{ t('intake.resultTitle') }}</h2>
+      <ol class="results">
+        @for (result of summaries(); track $index) {
+          <li [class.blocked]="result.state === 'blocked'">
+            <strong>{{ result.selectedName }}</strong>
+            <span>{{ t(result.messageCode) }}</span>
+            @if (result.documentHash) {
+              <small>
+                {{ result.formatId }} · {{ result.role }} ·
+                {{ t('intake.resultCounts', {
+                  records: result.recordCount,
+                  events: result.eventCount,
+                  unsupported: result.unsupportedCount
+                }) }}
+              </small>
+              <code>{{ result.documentHash }}</code>
+            }
+          </li>
+        }
+      </ol>
+    </section>
+  }
+
+  @if (unsupported().length > 0) {
+    <section class="panel warning" aria-labelledby="unsupported-title">
+      <h2 id="unsupported-title">{{ t('intake.unsupportedTitle') }}</h2>
+      <p>{{ t('intake.unsupportedHelp') }}</p>
+      <ul>
+        @for (record of unsupported(); track record.recordId) {
+          <li>
+            <strong>{{ record.recordType }}</strong>
+            · {{ record.sourceLocator }} ·
+            {{ t(unsupportedMessage(record.warnings.at(-1) ?? '')) }}
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (store.hasWorkspace()) {
+    <a class="primary-link" routerLink="/reconciliation">
+      {{ t('intake.reconciliationAction') }}
+    </a>
+  }
+</section>

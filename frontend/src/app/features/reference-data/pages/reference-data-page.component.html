@@ -1,0 +1,214 @@
+<!--
+  Purpose: Renders governed rule sources and volatile attributed exchange-rate snapshots.
+  Boundaries: No current-year default, browser persistence, RT/RM/RW calculation, or case identity.
+-->
+<section *transloco="let t" aria-labelledby="reference-title">
+  <a routerLink="/workspace" class="back-link">
+    {{ t('referenceData.back') }}
+  </a>
+  <p class="eyebrow">{{ t('referenceData.eyebrow') }}</p>
+  <h1 id="reference-title">{{ t('referenceData.title') }}</h1>
+  <p class="intro">{{ t('referenceData.intro') }}</p>
+  <p class="privacy-note">{{ t('referenceData.privacy') }}</p>
+
+  @if (!store.hasWorkspace()) {
+    <section class="panel">
+      <h2>{{ t('referenceData.noWorkspaceTitle') }}</h2>
+      <p>{{ t('referenceData.noWorkspaceBody') }}</p>
+      <a class="primary-link" routerLink="/workspace">
+        {{ t('referenceData.openWorkspace') }}
+      </a>
+    </section>
+  } @else {
+    <section class="panel" aria-labelledby="governance-title">
+      <h2 id="governance-title">{{ t('referenceData.governanceTitle') }}</h2>
+      @if (activeManifest(); as manifest) {
+        <dl class="evidence">
+          <div>
+            <dt>{{ t('referenceData.taxYear') }}</dt>
+            <dd>{{ manifest.taxYear }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('referenceData.formModel') }}</dt>
+            <dd>{{ manifest.formModel }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('referenceData.version') }}</dt>
+            <dd>{{ manifest.version }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('referenceData.releaseStatus') }}</dt>
+            <dd>{{ manifest.status }}</dd>
+          </div>
+          <div>
+            <dt>{{ t('referenceData.fallback') }}</dt>
+            <dd>
+              {{ manifest.fallbackPolicy.name }}
+              ({{ manifest.fallbackPolicy.maximumPreviousDays }}
+              {{ t('referenceData.days') }})
+            </dd>
+          </div>
+        </dl>
+        <p class="hash">
+          {{ t('referenceData.manifestHash') }}
+          <code>{{ manifest.manifestSha256 }}</code>
+        </p>
+        <h3>{{ t('referenceData.sourcesTitle') }}</h3>
+        <ul class="sources">
+          @for (source of manifest.sourceCatalog; track source.id) {
+            <li>
+              <a [href]="source.url" target="_blank" rel="noreferrer">
+                {{ source.document }}
+              </a>
+              <span>{{ source.pageOrSection }}</span>
+            </li>
+          }
+        </ul>
+        <p class="scope-note">{{ t('referenceData.scopeNote') }}</p>
+      } @else {
+        <p class="blocked">{{ t('referenceData.ruleSetUnavailable') }}</p>
+      }
+    </section>
+
+    <form class="panel" (ngSubmit)="resolve()">
+      <h2>{{ t('referenceData.resolveTitle') }}</h2>
+      <p>{{ t('referenceData.resolveHelp') }}</p>
+      <div class="fields">
+        <label for="rate-date">
+          {{ t('referenceData.date') }}
+          <input
+            id="rate-date"
+            name="rateDate"
+            type="date"
+            [(ngModel)]="date"
+            required
+          />
+        </label>
+        <label for="base-currency">
+          {{ t('referenceData.baseCurrency') }}
+          <input
+            id="base-currency"
+            name="baseCurrency"
+            [(ngModel)]="baseCurrency"
+            pattern="[A-Za-z]{3}"
+            maxlength="3"
+            required
+          />
+        </label>
+        <label for="quote-currency">
+          {{ t('referenceData.quoteCurrency') }}
+          <input
+            id="quote-currency"
+            name="quoteCurrency"
+            [(ngModel)]="quoteCurrency"
+            pattern="[A-Za-z]{3}"
+            maxlength="3"
+            required
+          />
+        </label>
+      </div>
+
+      <label class="checkbox" for="manual-rate">
+        <input
+          id="manual-rate"
+          name="manualEnabled"
+          type="checkbox"
+          [(ngModel)]="manualEnabled"
+        />
+        {{ t('referenceData.manualEnable') }}
+      </label>
+      @if (manualEnabled) {
+        <div class="fields">
+          <label for="manual-value">
+            {{ t('referenceData.manualRate') }}
+            <input
+              id="manual-value"
+              name="manualRate"
+              [(ngModel)]="manualRate"
+              inputmode="decimal"
+              pattern="(?:0|[1-9][0-9]*)(?:\.[0-9]+)?"
+              required
+            />
+          </label>
+          <label class="reason" for="manual-reason">
+            {{ t('referenceData.manualReason') }}
+            <textarea
+              id="manual-reason"
+              name="manualReason"
+              [(ngModel)]="manualReason"
+              rows="3"
+              required
+            ></textarea>
+          </label>
+        </div>
+      }
+      <button type="submit" [disabled]="busy() || activeManifest() === null">
+        {{
+          busy()
+            ? t('referenceData.resolving')
+            : t('referenceData.resolveAction')
+        }}
+      </button>
+    </form>
+
+    @if (lastResponse()?.results?.[0]?.finding; as finding) {
+      <section class="finding" role="alert">
+        <strong>{{ finding.code }}</strong>
+        <span>{{ finding.message }}</span>
+      </section>
+    }
+
+    <section class="panel" aria-labelledby="snapshots-title">
+      <h2 id="snapshots-title">{{ t('referenceData.snapshotsTitle') }}</h2>
+      <p>{{ t('referenceData.snapshotsHelp') }}</p>
+      @if (snapshots().length === 0) {
+        <p>{{ t('referenceData.noSnapshots') }}</p>
+      } @else {
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{{ t('referenceData.pair') }}</th>
+                <th>{{ t('referenceData.requestedDate') }}</th>
+                <th>{{ t('referenceData.effectiveDate') }}</th>
+                <th>{{ t('referenceData.rate') }}</th>
+                <th>{{ t('referenceData.source') }}</th>
+                <th>{{ t('referenceData.fallback') }}</th>
+                <th>{{ t('referenceData.actions') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (snapshot of snapshots(); track snapshot.snapshotId) {
+                <tr>
+                  <td>{{ snapshot.baseCurrency }}/{{ snapshot.quoteCurrency }}</td>
+                  <td>{{ snapshot.requestedDate }}</td>
+                  <td>{{ snapshot.effectiveDate }}</td>
+                  <td>{{ snapshot.rate }}</td>
+                  <td>{{ snapshot.sourceId }}</td>
+                  <td>{{ snapshot.fallbackPolicy }}</td>
+                  <td>
+                    @if (snapshot.sourceId === 'manual-adjustment') {
+                      <button
+                        type="button"
+                        class="quiet"
+                        (click)="removeManual(snapshot.snapshotId)"
+                      >
+                        {{ t('referenceData.removeManual') }}
+                      </button>
+                    } @else {
+                      —
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+
+  @if (statusKey(); as key) {
+    <p class="status" role="status">{{ t(key) }}</p>
+  }
+</section>

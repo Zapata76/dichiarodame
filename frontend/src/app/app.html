@@ -1,0 +1,19 @@
+<!--
+  Purpose: Renders the accessible local application shell and persistent privacy notice.
+  Boundaries: Contains no authentication, persistence, or remote runtime assets.
+-->
+<ng-container *transloco="let t">
+  <a class="skip-link" href="#main-content">{{ t('a11y.skipToContent') }}</a>
+  <header class="site-header">
+    <a class="brand" href="/" [attr.aria-label]="t('app.homeLabel')">
+      {{ t('app.name') }}
+    </a>
+    <span class="edition">{{ t('app.edition') }}</span>
+  </header>
+  <aside class="privacy-banner" aria-label="Privacy">
+    {{ t('privacy.sessionOnly') }}
+  </aside>
+  <main id="main-content" tabindex="-1">
+    <router-outlet />
+  </main>
+</ng-container>

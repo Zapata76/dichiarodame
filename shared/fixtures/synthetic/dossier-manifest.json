@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "REVIEW",
+  "app": {
+    "version": "0.1.0-alpha.0",
+    "buildRevision": "release:0.1.0-alpha.0",
+    "edition": "community-local"
+  },
+  "caseSchemaVersion": "1.0.0",
+  "taxYear": "2025",
+  "formYear": "2026",
+  "exportedAtLocal": "2026-07-25T20:00:00Z",
+  "adapters": [
+    {
+      "id": "ibkr-flex",
+      "version": "1.0.0"
+    }
+  ],
+  "documents": [
+    {
+      "documentId": "document.synthetic.activity",
+      "role": "activity",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "documentChecklist": [
+    {
+      "checklistId": "activity",
+      "required": true,
+      "present": true
+    },
+    {
+      "checklistId": "positions",
+      "required": true,
+      "present": false
+    }
+  ],
+  "ruleReleases": [
+    {
+      "framework": "RW",
+      "version": "it-2025-pf2026.0.4.0",
+      "manifestSha256": "236c760c1ba85d638cdc499720236033fb2455190964938c9310269f8666a1ee",
+      "sources": [
+        {
+          "id": "redditi-pf-2026-rw",
+          "url": "https://infoprecompilata.agenziaentrate.gov.it/portale/documents/d/guest/pf2_istruzioni_2026.pdf"
+        }
+      ]
+    }
+  ],
+  "exchangeRateSources": [],
+  "adjustments": [],
+  "scenarios": [],
+  "reconciliationState": "needs_documents",
+  "blockers": [],
+  "reviews": [
+    {
+      "code": "DOCUMENT_REQUIRED",
+      "reference": "positions"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "BROKER_COMPARISON_NOT_PROVIDED",
+      "reference": "optional"
+    }
+  ],
+  "outputs": [
+    {
+      "filename": "Riepilogo_Dichiarazione_2025.pdf",
+      "mediaType": "application/pdf",
+      "role": "summary",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "byteLength": "512"
+    }
+  ],
+  "disclaimer": "Synthetic support output; no filing or payment."
+}

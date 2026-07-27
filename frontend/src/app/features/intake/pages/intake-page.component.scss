@@ -1,0 +1,129 @@
+/**
+ * Purpose: Styles accessible local-intake controls, evidence, and blocked outcomes.
+ * Boundaries:
+ * - Uses no remote assets or source-derived visual content.
+ */
+.back-link {
+  color: #3c6255;
+}
+
+.eyebrow {
+  margin-top: 2rem;
+  color: #3c6255;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1;
+}
+
+.intro,
+.privacy-note {
+  max-width: 44rem;
+  line-height: 1.6;
+}
+
+.privacy-note {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #3c6255;
+  background: #ebe7dc;
+}
+
+.panel {
+  display: grid;
+  gap: 0.75rem;
+  margin: 2rem 0;
+  padding: 1.25rem;
+  border: 1px solid #c8c2b4;
+  border-radius: 0.5rem;
+  background: #fffdf8;
+}
+
+.panel h2,
+.panel p {
+  margin: 0;
+}
+
+.file-action,
+.primary-link {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.6rem 1rem;
+  border: 1px solid #24483d;
+  border-radius: 0.25rem;
+  color: #fff;
+  background: #3c6255;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+input[type='file'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+input[type='file']:focus + .file-action {
+  outline: 3px solid #b14d2b;
+}
+
+.state-note {
+  color: #7a2e1d;
+  font-weight: 700;
+}
+
+.checklist,
+.results {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li,
+.results li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.75rem;
+  padding: 0.75rem;
+  border-left: 4px solid #9b3f28;
+  background: #f2eee5;
+}
+
+.checklist li.present {
+  border-left-color: #3c6255;
+}
+
+.checklist small,
+.results small,
+.results code,
+.results span {
+  grid-column: 2;
+}
+
+.results code {
+  overflow-wrap: anywhere;
+  font-size: 0.7rem;
+}
+
+.results li.blocked,
+.warning {
+  border-color: #b14d2b;
+  background: #fff4e8;
+}
+
+.warning ul {
+  margin-bottom: 0;
+  padding-left: 1.25rem;
+}

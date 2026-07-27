@@ -1,0 +1,120 @@
+<!--
+  Purpose: Renders explicit dossier finalization and download controls.
+  Boundaries: Generated artifacts are memory-only and no submission is offered.
+-->
+<section *transloco="let t" aria-labelledby="export-title">
+  <a routerLink="/workflow" class="back-link">{{ t('export.back') }}</a>
+  <p class="eyebrow">{{ t('export.eyebrow') }}</p>
+  <h1 id="export-title">{{ t('export.title') }}</h1>
+  <p class="intro">{{ t('export.intro') }}</p>
+  <p class="privacy-note">{{ t('export.noCopies') }}</p>
+
+  @if (!store.hasWorkspace()) {
+    <section class="panel">
+      <h2>{{ t('export.emptyTitle') }}</h2>
+      <a routerLink="/workspace">{{ t('export.emptyAction') }}</a>
+    </section>
+  } @else if (readiness(); as result) {
+    <section class="readiness" [attr.data-status]="result.status">
+      <h2>{{ t('export.readinessTitle') }}</h2>
+      <strong>{{ result.status }}</strong>
+      <p>{{ t('workflow.statusHelp.' + result.status) }}</p>
+      <dl>
+        <div>
+          <dt>{{ t('export.blockerCount') }}</dt>
+          <dd>{{ result.blockers.length }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('export.reviewCount') }}</dt>
+          <dd>{{ result.reviews.length }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('export.warningCount') }}</dt>
+          <dd>{{ result.warnings.length }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <form class="panel" (ngSubmit)="generate()">
+      <h2>{{ t('export.optionsTitle') }}</h2>
+      <p>{{ t('export.encryptionHelp') }}</p>
+      <label for="dossier-passphrase">{{ t('export.passphrase') }}</label>
+      <input
+        id="dossier-passphrase"
+        name="dossierPassphrase"
+        type="password"
+        autocomplete="new-password"
+        [(ngModel)]="passphrase"
+        required
+      />
+      <label for="dossier-passphrase-confirm">
+        {{ t('export.passphraseConfirm') }}
+      </label>
+      <input
+        id="dossier-passphrase-confirm"
+        name="dossierPassphraseConfirm"
+        type="password"
+        autocomplete="new-password"
+        [(ngModel)]="passphraseConfirmation"
+        required
+      />
+      <label class="check" for="include-zip">
+        <input
+          id="include-zip"
+          name="includeZip"
+          type="checkbox"
+          [(ngModel)]="includeZip"
+        />
+        {{ t('export.includeZip') }}
+      </label>
+      <label class="check final" for="finalize">
+        <input
+          id="finalize"
+          name="finalize"
+          type="checkbox"
+          [(ngModel)]="finalizationConfirmed"
+          [disabled]="!result.eligibleForFinalization"
+        />
+        {{ t('export.finalizationConfirmation') }}
+      </label>
+      @if (!result.eligibleForFinalization) {
+        <p class="review-note">{{ t('export.draftOnly') }}</p>
+      }
+      <button type="submit" [disabled]="busy()">
+        {{ busy() ? t('export.generating') : t('export.generateAction') }}
+      </button>
+    </form>
+
+    @if (bundle(); as generated) {
+      <section class="panel" aria-labelledby="downloads-title">
+        <h2 id="downloads-title">{{ t('export.downloadsTitle') }}</h2>
+        <p>{{ t('export.downloadsHelp', { status: generated.status }) }}</p>
+        <ul class="downloads">
+          @for (item of generated.artifacts; track item.filename) {
+            <li>
+              <div>
+                <strong>{{ item.filename }}</strong>
+                <code>{{ item.contentSha256 }}</code>
+              </div>
+              <button type="button" (click)="download(item)">
+                {{ t('export.downloadAction') }}
+              </button>
+            </li>
+          }
+        </ul>
+        <a routerLink="/workspace" fragment="import-case">
+          {{ t('export.verifyAction') }}
+        </a>
+      </section>
+    }
+
+    <aside class="disclaimer">
+      <h2>{{ t('export.disclaimerTitle') }}</h2>
+      <p>{{ t('export.disclaimer') }}</p>
+    </aside>
+  }
+
+  @if (statusKey(); as key) {
+    <p class="status" role="status">{{ t(key) }}</p>
+  }
+</section>

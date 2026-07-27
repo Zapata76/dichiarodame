@@ -1,0 +1,58 @@
+/**
+ * Purpose: Styles RW documentary inputs, scenario comparison, confirmation, and mapping.
+ * Boundaries:
+ * - Contains no remote resources or content-derived URLs.
+ */
+@use './rm-page.component';
+
+fieldset {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid #d9d2c5;
+}
+
+legend {
+  padding: 0 0.4rem;
+  font-weight: 700;
+}
+
+.secondary {
+  color: #24483d;
+  background: #fff;
+}
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.scenario-grid article {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 2px solid #315e50;
+  border-radius: 0.5rem;
+}
+
+.scenario-grid article.unavailable {
+  border-color: #8a8276;
+  opacity: 0.7;
+}
+
+.scenario-grid dl {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.scenario-grid dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.confirmation {
+  border: 2px solid #315e50;
+}

@@ -1,0 +1,884 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dichiarodame.invalid/schemas/stateless-rm.schema.json",
+  "title": "Dichiaro da me stateless Quadro RM contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request",
+    "response"
+  ],
+  "properties": {
+    "request": {
+      "$ref": "#/$defs/RmRequest"
+    },
+    "response": {
+      "$ref": "#/$defs/RmResponse"
+    }
+  },
+  "$defs": {
+    "Identifier": {
+      "$ref": "canonical-domain.schema.json#/$defs/Identifier"
+    },
+    "Hash": {
+      "$ref": "canonical-domain.schema.json#/$defs/Sha256"
+    },
+    "Decimal": {
+      "$ref": "value-objects.schema.json#/$defs/Decimal"
+    },
+    "Money": {
+      "$ref": "value-objects.schema.json#/$defs/Money"
+    },
+    "StateCode": {
+      "type": "string",
+      "pattern": "^\\d{3}$"
+    },
+    "SupportedCategory": {
+      "enum": [
+        "foreign_dividend_non_qualified",
+        "foreign_account_interest",
+        "foreign_corporate_bond_coupon"
+      ]
+    },
+    "Category": {
+      "enum": [
+        "foreign_dividend_non_qualified",
+        "foreign_account_interest",
+        "foreign_corporate_bond_coupon",
+        "payment_in_lieu",
+        "return_of_capital",
+        "unclassified",
+        "unsupported"
+      ]
+    },
+    "Finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "reference"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      }
+    },
+    "Classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eventFingerprint",
+        "category",
+        "stateCode",
+        "rationale",
+        "sourceDocumentHash",
+        "sourceLocator"
+      ],
+      "properties": {
+        "eventFingerprint": {
+          "$ref": "#/$defs/Hash"
+        },
+        "category": {
+          "$ref": "#/$defs/Category"
+        },
+        "stateCode": {
+          "$ref": "#/$defs/StateCode"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceDocumentHash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "sourceLocator": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "WithholdingLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "incomeFingerprint",
+        "withholdingFingerprints",
+        "rationale",
+        "sourceDocumentHash",
+        "sourceLocator"
+      ],
+      "properties": {
+        "incomeFingerprint": {
+          "$ref": "#/$defs/Hash"
+        },
+        "withholdingFingerprints": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Hash"
+          }
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceDocumentHash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "sourceLocator": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "ControlReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "controlId",
+        "reportType",
+        "category",
+        "stateCode",
+        "amount",
+        "precision",
+        "sourceDocumentHash",
+        "sourceLocator"
+      ],
+      "properties": {
+        "controlId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "reportType": {
+          "enum": [
+            "crs",
+            "dividend_report",
+            "1042_s"
+          ]
+        },
+        "category": {
+          "$ref": "#/$defs/SupportedCategory"
+        },
+        "stateCode": {
+          "$ref": "#/$defs/StateCode"
+        },
+        "amount": {
+          "$ref": "#/$defs/Money"
+        },
+        "precision": {
+          "enum": [
+            "analytic",
+            "whole_euro"
+          ]
+        },
+        "sourceDocumentHash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "sourceLocator": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "RmRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "taxYear",
+        "formYear",
+        "ruleSetVersion",
+        "scenario",
+        "events",
+        "exchangeRates",
+        "incomeClassifications",
+        "withholdingLinks",
+        "controlReports"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "taxYear": {
+          "const": "2025"
+        },
+        "formYear": {
+          "const": "2026"
+        },
+        "ruleSetVersion": {
+          "const": "it-2025-pf2026.0.3.0"
+        },
+        "scenario": {
+          "$ref": "canonical-domain.schema.json#/$defs/CalculationScenario"
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/CanonicalEvent"
+          }
+        },
+        "exchangeRates": {
+          "type": "array",
+          "maxItems": 40000,
+          "items": {
+            "$ref": "https://dichiarodame.local/schemas/reference-data.schema.json#/$defs/Snapshot"
+          }
+        },
+        "incomeClassifications": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/Classification"
+          }
+        },
+        "withholdingLinks": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/WithholdingLink"
+          }
+        },
+        "controlReports": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": {
+            "$ref": "#/$defs/ControlReport"
+          }
+        }
+      }
+    },
+    "RoundedAmount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analytic",
+        "rounded",
+        "scale",
+        "method"
+      ],
+      "properties": {
+        "analytic": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "rounded": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "scale": {
+          "type": "string",
+          "pattern": "^(?:[0-9]|1[0-8])$"
+        },
+        "method": {
+          "enum": [
+            "half_up",
+            "truncate"
+          ]
+        }
+      }
+    },
+    "Lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rateSnapshotIds",
+        "ruleIds",
+        "inputFingerprints",
+        "withholdingFingerprints",
+        "classificationSourceDocumentHash",
+        "classificationSourceLocator"
+      ],
+      "properties": {
+        "rateSnapshotIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          }
+        },
+        "ruleIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          }
+        },
+        "inputFingerprints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Hash"
+          }
+        },
+        "withholdingFingerprints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Hash"
+          }
+        },
+        "classificationSourceDocumentHash": {
+          "type": "string"
+        },
+        "classificationSourceLocator": {
+          "type": "string"
+        }
+      }
+    },
+    "Operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "incomeFingerprint",
+        "eventType",
+        "paymentDate",
+        "originalCurrency",
+        "category",
+        "stateCode",
+        "formLine",
+        "rmTypeCode",
+        "taxRate",
+        "analyticAmounts",
+        "roundedAmounts",
+        "classification",
+        "withholdingLink",
+        "determination",
+        "lineage",
+        "finding"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "complete",
+            "blocked"
+          ]
+        },
+        "incomeFingerprint": {
+          "$ref": "#/$defs/Hash"
+        },
+        "eventType": {
+          "enum": [
+            "dividend",
+            "interest"
+          ]
+        },
+        "paymentDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "originalCurrency": {
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/Category"
+        },
+        "stateCode": {
+          "$ref": "#/$defs/StateCode"
+        },
+        "formLine": {
+          "enum": [
+            "",
+            "RM31",
+            "RM32"
+          ]
+        },
+        "rmTypeCode": {
+          "enum": [
+            "G",
+            "H",
+            null
+          ]
+        },
+        "taxRate": {
+          "type": "string"
+        },
+        "analyticAmounts": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Decimal"
+          }
+        },
+        "roundedAmounts": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/RoundedAmount"
+          }
+        },
+        "classification": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Classification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "withholdingLink": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/WithholdingLink"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "determination": {
+          "$ref": "canonical-domain.schema.json#/$defs/TaxDetermination"
+        },
+        "lineage": {
+          "$ref": "#/$defs/Lineage"
+        },
+        "finding": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Finding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "groupKey",
+        "category",
+        "stateCode",
+        "formLine",
+        "rmTypeCode",
+        "incomeFingerprints",
+        "amounts"
+      ],
+      "properties": {
+        "groupKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "$ref": "#/$defs/SupportedCategory"
+        },
+        "stateCode": {
+          "$ref": "#/$defs/StateCode"
+        },
+        "formLine": {
+          "enum": [
+            "RM31",
+            "RM32"
+          ]
+        },
+        "rmTypeCode": {
+          "enum": [
+            "G",
+            "H",
+            null
+          ]
+        },
+        "incomeFingerprints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Hash"
+          }
+        },
+        "amounts": {
+          "type": "object",
+          "minProperties": 3,
+          "additionalProperties": {
+            "$ref": "#/$defs/RoundedAmount"
+          }
+        }
+      }
+    },
+    "ControlComparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "controlId",
+        "reportType",
+        "category",
+        "stateCode",
+        "authority",
+        "precision",
+        "analyticAmount",
+        "comparableAmount",
+        "controlAmount",
+        "difference",
+        "status",
+        "roundingExplanation",
+        "sourceDocumentHash",
+        "sourceLocator"
+      ],
+      "properties": {
+        "controlId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "reportType": {
+          "enum": [
+            "crs",
+            "dividend_report",
+            "1042_s"
+          ]
+        },
+        "category": {
+          "$ref": "#/$defs/SupportedCategory"
+        },
+        "stateCode": {
+          "$ref": "#/$defs/StateCode"
+        },
+        "authority": {
+          "const": "control_only"
+        },
+        "precision": {
+          "enum": [
+            "analytic",
+            "whole_euro"
+          ]
+        },
+        "analyticAmount": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "comparableAmount": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "controlAmount": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "difference": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "status": {
+          "enum": [
+            "match",
+            "needs_review"
+          ]
+        },
+        "roundingExplanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceDocumentHash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "sourceLocator": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "Totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amounts",
+        "groups",
+        "controls",
+        "authority"
+      ],
+      "properties": {
+        "amounts": {
+          "type": "object",
+          "minProperties": 3,
+          "additionalProperties": {
+            "$ref": "#/$defs/RoundedAmount"
+          }
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Group"
+          }
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ControlComparison"
+          }
+        },
+        "authority": {
+          "const": "canonical_analytic_events"
+        }
+      }
+    },
+    "RuleDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decisionId",
+        "option",
+        "rationale",
+        "ruleId",
+        "scenarioId",
+        "sourceIds"
+      ],
+      "properties": {
+        "decisionId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "option": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ruleId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "scenarioId": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          }
+        }
+      }
+    },
+    "FormField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "analytic",
+        "rounded",
+        "scale",
+        "method",
+        "sourceTotal"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^RM(?:31\\.\\d+\\.(?:3|8)|32\\.(?:1|3))$"
+        },
+        "analytic": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "rounded": {
+          "$ref": "#/$defs/Decimal"
+        },
+        "scale": {
+          "const": "0"
+        },
+        "method": {
+          "const": "half_up"
+        },
+        "sourceTotal": {
+          "$ref": "#/$defs/Identifier"
+        }
+      }
+    },
+    "FormRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rowId",
+        "formLine",
+        "typeCode",
+        "stateCode",
+        "category",
+        "ratePercent",
+        "sourceGroupKeys",
+        "fields"
+      ],
+      "properties": {
+        "rowId": {
+          "type": "string",
+          "pattern": "^RM(?:31\\.\\d+|32)$"
+        },
+        "formLine": {
+          "enum": [
+            "RM31",
+            "RM32"
+          ]
+        },
+        "typeCode": {
+          "enum": [
+            "G",
+            "H",
+            null
+          ]
+        },
+        "stateCode": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/StateCode"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "category": {
+          "$ref": "#/$defs/SupportedCategory"
+        },
+        "ratePercent": {
+          "const": "26"
+        },
+        "sourceGroupKeys": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FormField"
+          }
+        }
+      }
+    },
+    "FormMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "mappingVersion",
+        "model",
+        "framework",
+        "section",
+        "rows"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "mappingVersion": {
+          "const": "redditi-pf-2026.rm.1.0.0"
+        },
+        "model": {
+          "const": "RedditiPf2026"
+        },
+        "framework": {
+          "const": "RM"
+        },
+        "section": {
+          "const": "II-A"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FormRow"
+          }
+        }
+      }
+    },
+    "RmResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "status",
+        "filingReadiness",
+        "taxYear",
+        "formYear",
+        "ruleSetVersion",
+        "ruleSetManifestSha256",
+        "scenario",
+        "policy",
+        "operations",
+        "totals",
+        "blockers",
+        "decisions",
+        "calculationSemanticHash",
+        "formMapping",
+        "semanticHash"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "blocked"
+          ]
+        },
+        "filingReadiness": {
+          "enum": [
+            "calculation_complete",
+            "not_ready"
+          ]
+        },
+        "taxYear": {
+          "const": "2025"
+        },
+        "formYear": {
+          "const": "2026"
+        },
+        "ruleSetVersion": {
+          "const": "it-2025-pf2026.0.3.0"
+        },
+        "ruleSetManifestSha256": {
+          "$ref": "#/$defs/Hash"
+        },
+        "scenario": {
+          "$ref": "canonical-domain.schema.json#/$defs/CalculationScenario"
+        },
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "paymentDate",
+            "taxableBase",
+            "aggregation",
+            "rounding"
+          ],
+          "properties": {
+            "paymentDate": {
+              "const": "payment_date"
+            },
+            "taxableBase": {
+              "const": "gross_foreign_withholding"
+            },
+            "aggregation": {
+              "const": "type_and_state"
+            },
+            "rounding": {
+              "const": "half_up"
+            }
+          }
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Operation"
+          }
+        },
+        "totals": {
+          "$ref": "#/$defs/Totals"
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Finding"
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RuleDecision"
+          }
+        },
+        "calculationSemanticHash": {
+          "$ref": "#/$defs/Hash"
+        },
+        "formMapping": {
+          "$ref": "#/$defs/FormMapping"
+        },
+        "semanticHash": {
+          "$ref": "#/$defs/Hash"
+        }
+      }
+    }
+  }
+}

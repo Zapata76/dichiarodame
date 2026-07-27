@@ -1,0 +1,143 @@
+/**
+ * Purpose: Styles accessible export readiness, confirmation, and download controls.
+ * Boundaries: Uses no remote assets or data-bearing CSS.
+ */
+:host {
+  display: block;
+}
+
+section {
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.back-link {
+  color: var(--color-accent);
+}
+
+.eyebrow {
+  margin-top: 2rem;
+  color: var(--color-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.intro {
+  max-width: 48rem;
+  line-height: 1.7;
+}
+
+.privacy-note,
+.disclaimer {
+  padding: 1rem;
+  border-left: 0.35rem solid #946200;
+  background: #fff8df;
+}
+
+.panel,
+.readiness {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+}
+
+.readiness {
+  border-left: 0.45rem solid #946200;
+}
+
+.readiness[data-status='BLOCKED'] {
+  border-left-color: #a22f2f;
+}
+
+.readiness[data-status='FINALIZED'] {
+  border-left-color: #247348;
+}
+
+.readiness dl {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.readiness dl div {
+  display: grid;
+}
+
+input[type='password'] {
+  width: min(100%, 32rem);
+  padding: 0.65rem;
+}
+
+.check {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.final {
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+}
+
+button {
+  width: fit-content;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.review-note {
+  color: #723f00;
+  font-weight: 600;
+}
+
+.downloads {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.downloads li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+}
+
+.downloads div,
+.downloads code {
+  display: block;
+}
+
+.downloads code {
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+}
+
+.status {
+  font-weight: 700;
+}
+
+@media (max-width: 42rem) {
+  .readiness dl,
+  .downloads li {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}

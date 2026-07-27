@@ -1,0 +1,250 @@
+<!--
+  Purpose: Renders explicit RT evidence inputs, selective blockers, and calculation lineage.
+  Boundaries: No filing submission, persistence, RM/RW fields, or authoritative broker P&L.
+-->
+<section *transloco="let t" aria-labelledby="rt-title">
+  <a routerLink="/workspace" class="back-link">{{ t('rt.back') }}</a>
+  <p class="eyebrow">{{ t('rt.eyebrow') }}</p>
+  <h1 id="rt-title">{{ t('rt.title') }}</h1>
+  <p class="intro">{{ t('rt.intro') }}</p>
+  <p class="privacy-note">{{ t('rt.privacy') }}</p>
+  @if (!store.hasWorkspace()) {
+    <section class="panel">
+      <h2>{{ t('rt.noWorkspaceTitle') }}</h2>
+      <p>{{ t('rt.noWorkspaceBody') }}</p>
+      <a class="primary-link" routerLink="/workspace">
+        {{ t('rt.openWorkspace') }}
+      </a>
+    </section>
+  } @else {
+    <section class="panel" aria-labelledby="scope-title">
+      <h2 id="scope-title">{{ t('rt.scopeTitle') }}</h2>
+      <p>{{ t('rt.scopeHelp') }}</p>
+      @if (classifications.length === 0) {
+        <p class="blocked">{{ t('rt.noInstruments') }}</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{{ t('rt.instrument') }}</th>
+                <th>{{ t('rt.classification') }}</th>
+                <th>{{ t('rt.evidence') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of classifications; track row.instrumentId) {
+                <tr>
+                  <td><code>{{ row.instrumentId }}</code></td>
+                  <td>
+                    <select
+                      [name]="'classification-' + $index"
+                      [attr.aria-label]="t('rt.classification')"
+                      [(ngModel)]="row.category"
+                    >
+                      <option value="unreviewed">
+                        {{ t('rt.unreviewed') }}
+                      </option>
+                      <option value="ordinary_equity_non_qualified">
+                        {{ t('rt.ordinaryEquity') }}
+                      </option>
+                      <option value="unsupported">
+                        {{ t('rt.unsupported') }}
+                      </option>
+                    </select>
+                  </td>
+                  <td><code>{{ row.sourceLocator }}</code></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      <p class="scope-note">{{ t('rt.exclusions') }}</p>
+    </section>
+    <section class="panel" aria-labelledby="loss-title">
+      <h2 id="loss-title">{{ t('rt.lossTitle') }}</h2>
+      <p>{{ t('rt.lossHelp') }}</p>
+      <div class="fields">
+        <label for="loss-year">
+          {{ t('rt.lossYear') }}
+          <select id="loss-year" name="lossYear" [(ngModel)]="lossYear">
+            <option value="2021">2021</option>
+            <option value="2022">2022</option>
+            <option value="2023">2023</option>
+            <option value="2024">2024</option>
+          </select>
+        </label>
+        <label for="loss-amount">
+          {{ t('rt.lossAmount') }}
+          <input id="loss-amount" name="lossAmount" inputmode="decimal"
+            [(ngModel)]="lossAmount" />
+        </label>
+        <label for="loss-source-type">
+          {{ t('rt.lossSourceType') }}
+          <select id="loss-source-type" name="lossSourceType"
+            [(ngModel)]="lossSourceType">
+            <option value="prior_return">{{ t('rt.priorReturn') }}</option>
+            <option value="intermediary_certificate">
+              {{ t('rt.intermediaryCertificate') }}
+            </option>
+          </select>
+        </label>
+        <label for="loss-hash">
+          {{ t('rt.lossHash') }}
+          <input id="loss-hash" name="lossHash" maxlength="64"
+            [(ngModel)]="lossSourceHash" />
+        </label>
+        <label for="loss-locator">
+          {{ t('rt.lossLocator') }}
+          <input id="loss-locator" name="lossLocator"
+            [(ngModel)]="lossSourceLocator" />
+        </label>
+      </div>
+      <p class="scope-note">{{ t('rt.lossOptional') }}</p>
+    </section>
+    <button type="button" [disabled]="busy() || !canRun()"
+      (click)="calculate()">
+      {{ busy() ? t('rt.calculating') : t('rt.calculate') }}
+    </button>
+    @if (!canRun()) {
+      <p class="blocked">{{ t('rt.cannotRun') }}</p>
+    }
+  }
+  @if (result(); as calculation) {
+    <section class="panel" aria-labelledby="totals-title">
+      <h2 id="totals-title">{{ t('rt.totalsTitle') }}</h2>
+      <dl class="totals">
+        <div>
+          <dt>{{ t('rt.grossProceeds') }}</dt>
+          <dd>{{ amount('grossProceeds') }} EUR</dd>
+        </div>
+        <div>
+          <dt>{{ t('rt.recognizedCost') }}</dt>
+          <dd>{{ amount('formRecognizedCost') }} EUR</dd>
+        </div>
+        <div>
+          <dt>{{ t('rt.resultBeforeLosses') }}</dt>
+          <dd>{{ amount('resultBeforeLosses') }} EUR</dd>
+        </div>
+        <div>
+          <dt>{{ t('rt.priorLossesApplied') }}</dt>
+          <dd>{{ amount('priorLossesApplied') }} EUR</dd>
+        </div>
+        <div>
+          <dt>{{ t('rt.taxableResult') }}</dt>
+          <dd>{{ amount('taxableResult') }} EUR</dd>
+        </div>
+        <div>
+          <dt>{{ t('rt.substituteTax') }}</dt>
+          <dd>{{ amount('substituteTax') }} EUR</dd>
+        </div>
+      </dl>
+      <p class="hash">
+        {{ t('rt.semanticHash') }}
+        <code>{{ calculation.semanticHash }}</code>
+      </p>
+    </section>
+    @if (calculation.blockers.length > 0) {
+      <section class="panel blockers">
+        <h2>{{ t('rt.blockersTitle') }}</h2>
+        <ul>
+          @for (blocker of calculation.blockers; track blocker.reference) {
+            <li><strong>{{ blocker.code }}</strong> — {{ blocker.reference }}</li>
+          }
+        </ul>
+      </section>
+    }
+    <section class="panel" aria-labelledby="operations-title">
+      <h2 id="operations-title">{{ t('rt.operationsTitle') }}</h2>
+      <p>{{ t('rt.operationsHelp') }}</p>
+      @for (
+        operation of calculation.operations;
+        track operation.disposalFingerprint
+      ) {
+        <details [open]="$first">
+          <summary>
+            {{ operation.tradeDate }} · {{ operation.instrumentId }} ·
+            {{ operation.status }}
+          </summary>
+          @if (operation.status === 'complete') {
+            <dl class="operation">
+              <div>
+                <dt>{{ t('rt.quantity') }}</dt>
+                <dd>{{ operation.quantity }}</dd>
+              </div>
+              <div>
+                <dt>{{ t('rt.netProceeds') }}</dt>
+                <dd>{{ operation.analyticAmounts['netProceeds'] }} EUR</dd>
+              </div>
+              <div>
+                <dt>{{ t('rt.historicalCost') }}</dt>
+                <dd>{{ operation.analyticAmounts['historicalCost'] }} EUR</dd>
+              </div>
+              <div>
+                <dt>{{ t('rt.operationResult') }}</dt>
+                <dd>
+                  {{ operation.analyticAmounts['resultBeforeLosses'] }} EUR
+                </dd>
+              </div>
+            </dl>
+            <h3>{{ t('rt.allocationsTitle') }}</h3>
+            <ul>
+              @for (allocation of operation.allocations; track allocation.allocationId) {
+                <li>
+                  {{ allocation.taxLotId }} · {{ allocation.quantity }} ·
+                  {{ allocation.allocatedCost.amount }}
+                  {{ allocation.allocatedCost.currency }}
+                </li>
+              }
+            </ul>
+            @if (operation.realizedComparison; as comparison) {
+              <p class="control">
+                {{ t('rt.controlOnly') }}:
+                {{ comparison.brokerResult }} / {{ comparison.analyticResult }}
+                EUR (Δ {{ comparison.difference }})
+              </p>
+            }
+          } @else {
+            <p class="blocked">{{ operation.finding?.code }}</p>
+          }
+          <p class="lineage">
+            {{ t('rt.lineage') }}:
+            {{ operation.lineage.ruleIds.join(', ') }}
+          </p>
+        </details>
+      }
+    </section>
+    <section class="panel" aria-labelledby="mapping-title">
+      <h2 id="mapping-title">{{ t('rt.mappingTitle') }}</h2>
+      <p>
+        {{ calculation.formMapping.model }} ·
+        {{ calculation.formMapping.mappingVersion }}
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ t('rt.formField') }}</th>
+              <th>{{ t('rt.analytic') }}</th>
+              <th>{{ t('rt.rounded') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (field of calculation.formMapping.fields; track field.path) {
+              <tr>
+                <td>{{ field.path }}</td>
+                <td>{{ field.analytic }}</td>
+                <td>{{ field.rounded }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="scope-note">{{ t('rt.mappingNote') }}</p>
+    </section>
+  }
+  @if (statusKey(); as key) {
+    <p class="status" role="status">{{ t(key) }}</p>
+  }
+</section>

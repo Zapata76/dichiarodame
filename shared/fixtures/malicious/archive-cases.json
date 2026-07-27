@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "authoredSynthetic": true,
+  "cases": [
+    {
+      "id": "path-traversal",
+      "name": "../synthetic.csv",
+      "compressedBytes": 20,
+      "uncompressedBytes": 100,
+      "flags": 0,
+      "expectedCode": "ZIP_PATH_OR_RECURSION_FORBIDDEN"
+    },
+    {
+      "id": "absolute-path",
+      "name": "/synthetic.csv",
+      "compressedBytes": 20,
+      "uncompressedBytes": 100,
+      "flags": 0,
+      "expectedCode": "ZIP_PATH_OR_RECURSION_FORBIDDEN"
+    },
+    {
+      "id": "nested-archive",
+      "name": "nested.zip",
+      "compressedBytes": 20,
+      "uncompressedBytes": 100,
+      "flags": 0,
+      "expectedCode": "ZIP_PATH_OR_RECURSION_FORBIDDEN"
+    },
+    {
+      "id": "compression-ratio",
+      "name": "synthetic.csv",
+      "compressedBytes": 1,
+      "uncompressedBytes": 101,
+      "flags": 0,
+      "expectedCode": "ZIP_ENTRY_SIZE_OR_RATIO_LIMIT"
+    },
+    {
+      "id": "encrypted-entry",
+      "name": "synthetic.csv",
+      "compressedBytes": 20,
+      "uncompressedBytes": 100,
+      "flags": 1,
+      "expectedCode": "ZIP_ENTRY_INVALID_OR_ENCRYPTED"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "taxYear": "2025",
+  "formYear": "2026",
+  "ruleSetVersion": "it-2025-pf2026.0.4.0",
+  "sources": [
+    {
+      "id": "dl167-art4",
+      "document": "Decreto legge 28 giugno 1990 n. 167",
+      "pageOrSection": "Article 4, tax monitoring declaration",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn%3Anir%3Astato%3Adecreto.legge%3A1990-06-28%3B167~art4="
+    },
+    {
+      "id": "dl201-art19",
+      "document": "Decreto legge 6 dicembre 2011 n. 201",
+      "pageOrSection": "Article 19, IVAFE",
+      "url": "https://www.normattiva.it/uri-res/N2Ls?urn%3Anir%3Astato%3Adecreto.legge%3A2011-12-06%3B201~art19="
+    },
+    {
+      "id": "redditi-pf-2026-rw",
+      "document": "Redditi PF 2026 - Istruzioni Fascicolo 2",
+      "pageOrSection": "Quadro RW, pages 48-52; Appendix page 66",
+      "url": "https://infoprecompilata.agenziaentrate.gov.it/portale/documents/d/guest/pf2_istruzioni_2026.pdf"
+    }
+  ]
+}

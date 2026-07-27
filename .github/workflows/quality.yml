@@ -1,0 +1,78 @@
+name: Quality
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php-version:
+          - "7.4"
+          - "8.4"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: dom, json, mbstring, xml, xmlwriter
+          coverage: none
+      - run: composer validate --strict
+      - run: composer install --no-interaction --prefer-dist
+      - run: vendor/bin/phpcs
+      - run: vendor/bin/phpstan analyse
+      - run: vendor/bin/phpunit
+      - if: matrix.php-version == '7.4'
+        run: php scripts/quality.php all
+      - run: composer audit --locked
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.14.0"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run benchmark:intake
+      - run: npm run build
+      - run: npm run contracts:check
+      - run: npm run e2e
+      - run: npm run i18n:check
+      - run: npm run accessibility:check
+      - run: npm run security:runtime
+      - run: npm run security:corpus
+      - run: npm run privacy:browser-storage
+      - run: npm run privacy:network
+      - run: npm run privacy:cookies
+      - run: npm audit --omit=dev
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    needs:
+      - php
+      - frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "7.4"
+          coverage: none
+      - run: php scripts/build_sbom.php
+      - run: php scripts/build_checksums.php
+      - run: php scripts/verify_release_artifacts.php
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-integrity
+          path: |
+            artifacts/sbom.spdx.json
+            artifacts/SHA256SUMS
+          if-no-files-found: error

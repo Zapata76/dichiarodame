@@ -1,0 +1,131 @@
+/**
+ * Purpose: Styles the accessible guided workflow and its status hierarchy.
+ * Boundaries: Uses no remote assets, scripts, or stateful selectors.
+ */
+:host {
+  display: block;
+}
+
+section {
+  max-width: 70rem;
+  margin: 0 auto;
+}
+
+.back-link {
+  color: var(--color-accent);
+}
+
+.eyebrow {
+  margin-top: 2rem;
+  color: var(--color-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.intro {
+  max-width: 48rem;
+  line-height: 1.7;
+}
+
+.panel,
+.status-panel,
+.findings,
+.help {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+}
+
+.status-panel {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  border-left: 0.45rem solid #946200;
+}
+
+.status-panel[data-status='BLOCKED'] {
+  border-left-color: #a22f2f;
+}
+
+.status-panel[data-status='FINALIZED'] {
+  border-left-color: #247348;
+}
+
+.steps {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-left: 0.4rem solid #777;
+  border-radius: 0.65rem;
+}
+
+.steps li[data-status='complete'] {
+  border-left-color: #247348;
+}
+
+.steps li[data-status='current'] {
+  border-left-color: #946200;
+}
+
+.steps li[data-status='blocked'] {
+  border-left-color: #a22f2f;
+}
+
+.steps h2,
+.steps p {
+  margin: 0.1rem 0;
+}
+
+.step-number {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: var(--color-surface);
+  font-weight: 700;
+}
+
+.steps a,
+.primary-link {
+  display: inline-block;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.45rem;
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.findings ul {
+  padding-left: 1.25rem;
+}
+
+.findings.blocked {
+  border-color: #a22f2f;
+}
+
+.findings.review {
+  border-color: #946200;
+}
+
+@media (max-width: 42rem) {
+  .status-panel,
+  .steps li {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "adapterId": "synthetic",
+  "adapterVersion": "1.0.0",
+  "formats": [
+    {
+      "formatId": "synthetic-lines",
+      "versions": [
+        "1"
+      ],
+      "mediaTypes": [
+        "text/plain"
+      ]
+    }
+  ],
+  "capabilities": [
+    "trades"
+  ],
+  "unsupportedCases": [
+    "synthetic_unknown"
+  ],
+  "dataLocality": "browser-only"
+}

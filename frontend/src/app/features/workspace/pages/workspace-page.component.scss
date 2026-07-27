@@ -1,0 +1,178 @@
+/**
+ * Purpose: Styles the portable workspace controls with clear warning and focus affordances.
+ * Boundaries:
+ * - Uses no remote assets or sensitive content-derived styles.
+ */
+.back-link {
+  color: #3c6255;
+}
+
+.eyebrow {
+  margin-top: 2rem;
+  color: #3c6255;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1;
+}
+
+.intro,
+.memory-note {
+  max-width: 44rem;
+  line-height: 1.6;
+}
+
+.memory-note {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #3c6255;
+  background: #ebe7dc;
+}
+
+.panel {
+  display: grid;
+  gap: 0.75rem;
+  margin: 2rem 0;
+  padding: 1.25rem;
+  border: 1px solid #c8c2b4;
+  border-radius: 0.5rem;
+  background: #fffdf8;
+}
+
+.panel h2 {
+  margin: 0 0 0.5rem;
+}
+
+label {
+  font-weight: 700;
+}
+
+input:not([type='checkbox']) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  border: 1px solid #777066;
+  border-radius: 0.25rem;
+  font: inherit;
+}
+
+button,
+.file-action,
+.document-action {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1rem;
+  border: 1px solid #24483d;
+  border-radius: 0.25rem;
+  color: #fff;
+  background: #3c6255;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.document-action {
+  color: #fff;
+  text-decoration: none;
+}
+
+.document-action span {
+  display: block;
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.secondary {
+  color: #24483d;
+  background: #fffdf8;
+}
+
+.danger {
+  border-color: #7a2e1d;
+  background: #9b3f28;
+}
+
+.summary dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.summary dl div {
+  padding: 0.75rem;
+  background: #f2eee5;
+}
+
+.summary dt {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.summary dd {
+  margin: 0.25rem 0 0;
+}
+
+.warning,
+.dialog,
+.verified {
+  padding: 1rem;
+  border: 1px solid #b14d2b;
+  border-radius: 0.25rem;
+  background: #fff4e8;
+}
+
+.checkbox {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.file-actions,
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.file-actions input[type='file'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.file-actions input[type='file']:focus + .file-action {
+  outline: 3px solid #b14d2b;
+}
+
+.hash {
+  overflow-wrap: anywhere;
+}
+
+.hash code {
+  font-size: 0.75rem;
+}
+
+.status {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #c8c2b4;
+  font-weight: 700;
+}

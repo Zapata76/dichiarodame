@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceDocumentRefs": [
+    {
+      "schemaVersion": "1.0.0",
+      "documentId": "doc.synthetic.activity",
+      "contentSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "role": "activity",
+      "adapterId": "synthetic",
+      "adapterVersion": "1.0.0"
+    }
+  ],
+  "rawRecords": [
+    {
+      "schemaVersion": "1.0.0",
+      "recordId": "raw.synthetic.trade.1",
+      "sourceDocumentId": "doc.synthetic.activity",
+      "sourceLocator": "row:1",
+      "adapterId": "synthetic",
+      "adapterVersion": "1.0.0",
+      "recordType": "trade",
+      "originalFields": {
+        "amount": "1234.5",
+        "currency": "USD",
+        "quantity": "10"
+      },
+      "status": "normalized",
+      "warnings": []
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "recordId": "raw.synthetic.unknown.2",
+      "sourceDocumentId": "doc.synthetic.activity",
+      "sourceLocator": "row:2",
+      "adapterId": "synthetic",
+      "adapterVersion": "1.0.0",
+      "recordType": "synthetic_unknown",
+      "originalFields": {
+        "marker": "UNSUPPORTED_SYNTHETIC_RECORD"
+      },
+      "status": "unsupported",
+      "warnings": [
+        "UNSUPPORTED_RECORD"
+      ]
+    }
+  ],
+  "canonicalEvents": [
+    {
+      "schemaVersion": "1.0.0",
+      "eventId": "event.synthetic.trade.1",
+      "fingerprint": "90013571a1c0071a32c8ae459048ad29520c0eab533a4616dc2ccbc106527fd7",
+      "eventType": "trade",
+      "status": "normalized",
+      "source": {
+        "documentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "locator": "row:1",
+        "adapterId": "synthetic",
+        "adapterVersion": "1.0.0",
+        "rawRecordId": "raw.synthetic.trade.1"
+      },
+      "instrumentId": "instrument.synthetic.isin",
+      "tradeDate": "2025-03-10",
+      "settlementDate": "2025-03-12",
+      "paymentDate": null,
+      "snapshotDate": null,
+      "quantity": "10",
+      "amount": {
+        "amount": "-1234.5",
+        "currency": "USD"
+      },
+      "attributes": {
+        "side": "buy"
+      },
+      "warnings": []
+    }
+  ],
+  "instruments": [
+    {
+      "schemaVersion": "1.0.0",
+      "instrumentId": "instrument.synthetic.isin",
+      "identifierType": "isin",
+      "identifierValue": "XS0000000001",
+      "isin": "XS0000000001",
+      "conid": null,
+      "ticker": "SYN",
+      "displayName": "Synthetic Instrument",
+      "currency": "USD",
+      "instrumentType": "equity",
+      "status": "normalized"
+    }
+  ],
+  "taxLots": [
+    {
+      "schemaVersion": "1.0.0",
+      "lotId": "lot.synthetic.1",
+      "instrumentId": "instrument.synthetic.isin",
+      "openedOn": "2025-03-10",
+      "quantity": "10",
+      "remainingQuantity": "4",
+      "historicalCost": {
+        "amount": "1234.5",
+        "currency": "USD"
+      },
+      "sourceEventFingerprints": [
+        "90013571a1c0071a32c8ae459048ad29520c0eab533a4616dc2ccbc106527fd7"
+      ]
+    }
+  ],
+  "lotAllocations": [
+    {
+      "schemaVersion": "1.0.0",
+      "allocationId": "allocation.synthetic.1",
+      "disposalFingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "taxLotId": "lot.synthetic.1",
+      "quantity": "6",
+      "allocatedCost": {
+        "amount": "740.7",
+        "currency": "USD"
+      }
+    }
+  ],
+  "transferLinks": [
+    {
+      "schemaVersion": "1.0.0",
+      "transferLinkId": "transfer.synthetic.1",
+      "outboundFingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "inboundFingerprint": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "quantity": "4",
+      "originalAcquisitionDate": "2025-03-10",
+      "originalCost": {
+        "amount": "493.8",
+        "currency": "USD"
+      },
+      "status": "normalized"
+    }
+  ],
+  "adjustments": [
+    {
+      "schemaVersion": "1.0.0",
+      "adjustmentId": "adjustment.synthetic.1",
+      "targetFingerprint": "90013571a1c0071a32c8ae459048ad29520c0eab533a4616dc2ccbc106527fd7",
+      "reason": "Synthetic contract correction",
+      "createdAtLocal": "2026-01-15T10:30:00+01:00",
+      "impact": {
+        "field": "quantity",
+        "before": "9",
+        "after": "10"
+      },
+      "reversible": true
+    }
+  ],
+  "calculationScenarios": [
+    {
+      "schemaVersion": "1.0.0",
+      "scenarioId": "scenario.synthetic.1",
+      "kind": "synthetic",
+      "label": "Synthetic explicit scenario",
+      "options": {
+        "includeSyntheticOption": true,
+        "method": "documented"
+      },
+      "selected": true
+    }
+  ],
+  "taxDeterminations": [
+    {
+      "schemaVersion": "1.0.0",
+      "determinationId": "determination.synthetic.1",
+      "determinationType": "synthetic_analytic",
+      "inputFingerprints": [
+        "90013571a1c0071a32c8ae459048ad29520c0eab533a4616dc2ccbc106527fd7"
+      ],
+      "scenarioId": "scenario.synthetic.1",
+      "ruleSetVersion": "synthetic-only",
+      "amounts": {
+        "syntheticResult": {
+          "amount": "0",
+          "currency": "EUR"
+        }
+      },
+      "status": "warning",
+      "warnings": [
+        "SYNTHETIC_NOT_FISCAL"
+      ]
+    }
+  ]
+}

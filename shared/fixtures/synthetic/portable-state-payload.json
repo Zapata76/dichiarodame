@@ -1,0 +1,22 @@
+{
+  "header": {
+    "magic": "DICHIARO_DA_ME_STATE",
+    "formatVersion": "1.0.0",
+    "schemaVersion": "1.0.0",
+    "payloadKind": "state"
+  },
+  "sourceCaseManifestHash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "taxYear": "2025",
+  "openTaxLots": [],
+  "openPositions": [],
+  "cashCarryForward": [],
+  "unusedCapitalLosses": [],
+  "rwOpeningValues": [],
+  "pendingTransfers": [],
+  "unsupportedItemsToCarry": [],
+  "ruleSetReference": "synthetic-2025.1",
+  "integrity": {
+    "algorithm": "SHA-256",
+    "contentSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+  }
+}

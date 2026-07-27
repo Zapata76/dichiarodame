@@ -1,0 +1,5 @@
+"Trades","Header","TransactionID","TradeDate","Quantity","Proceeds","Currency","Description"
+"Trades","Data","MAL-F-001","2025-01-10","1","-1.00","EUR","=2+2"
+"Trades","Data","MAL-F-002","2025-01-11","1","-1.00","EUR","+SUM(A1:A2)"
+"Trades","Data","MAL-F-003","2025-01-12","1","-1.00","EUR","-1+2"
+"Trades","Data","MAL-F-004","2025-01-13","1","-1.00","EUR","@command"

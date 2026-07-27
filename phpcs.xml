@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+  Purpose: Enforces PSR-12 style for application, test, and quality-tool PHP.
+  Boundaries: Generated dependencies and build artifacts are excluded.
+-->
+<ruleset name="DichiaroDaMe">
+  <description>Dichiaro da me PHP coding standard.</description>
+  <file>backend</file>
+  <file>scripts</file>
+  <exclude-pattern>vendor/*</exclude-pattern>
+  <arg name="basepath" value="."/>
+  <arg name="colors"/>
+  <arg value="p"/>
+  <rule ref="PSR12">
+    <exclude name="PSR12.Files.FileHeader.IncorrectOrder"/>
+  </rule>
+</ruleset>

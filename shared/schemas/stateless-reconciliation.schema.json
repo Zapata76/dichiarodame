@@ -1,0 +1,507 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dichiarodame.invalid/schemas/stateless-reconciliation.schema.json",
+  "title": "Dichiaro da me stateless reconciliation contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request",
+    "validation",
+    "reconciliation",
+    "lots"
+  ],
+  "properties": {
+    "request": {
+      "$ref": "#/$defs/CanonicalWorkspaceRequest"
+    },
+    "validation": {
+      "$ref": "#/$defs/WorkspaceValidationResult"
+    },
+    "reconciliation": {
+      "$ref": "#/$defs/ReconciliationResult"
+    },
+    "lots": {
+      "$ref": "#/$defs/LotsBuildResult"
+    }
+  },
+  "$defs": {
+    "Status": {
+      "enum": [
+        "complete",
+        "needs_review",
+        "blocked"
+      ]
+    },
+    "Finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "reference"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      }
+    },
+    "Findings": {
+      "type": "array",
+      "maxItems": 40000,
+      "items": {
+        "$ref": "#/$defs/Finding"
+      }
+    },
+    "QuantityBalance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scopeId",
+        "instrumentId",
+        "quantity"
+      ],
+      "properties": {
+        "scopeId": {
+          "$ref": "canonical-domain.schema.json#/$defs/Identifier"
+        },
+        "instrumentId": {
+          "$ref": "canonical-domain.schema.json#/$defs/Identifier"
+        },
+        "quantity": {
+          "$ref": "value-objects.schema.json#/$defs/Quantity"
+        }
+      }
+    },
+    "CashBalance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scopeId",
+        "currency",
+        "amount"
+      ],
+      "properties": {
+        "scopeId": {
+          "$ref": "canonical-domain.schema.json#/$defs/Identifier"
+        },
+        "currency": {
+          "$ref": "value-objects.schema.json#/$defs/Currency"
+        },
+        "amount": {
+          "$ref": "value-objects.schema.json#/$defs/Decimal"
+        }
+      }
+    },
+    "LotStrategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategyId",
+        "version",
+        "order",
+        "costScale",
+        "rounding"
+      ],
+      "properties": {
+        "strategyId": {
+          "$ref": "canonical-domain.schema.json#/$defs/Identifier"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "order": {
+          "enum": [
+            "oldest_first",
+            "newest_first"
+          ]
+        },
+        "costScale": {
+          "type": "string",
+          "pattern": "^(?:[0-9]|1[0-8])$"
+        },
+        "rounding": {
+          "enum": [
+            "truncate",
+            "half_up"
+          ]
+        }
+      }
+    },
+    "CanonicalWorkspaceRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "events",
+        "openingLots",
+        "adjustments",
+        "openingQuantities",
+        "closingQuantities",
+        "openingCash",
+        "closingCash",
+        "tolerances",
+        "lotStrategy"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/CanonicalEvent"
+          }
+        },
+        "openingLots": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/TaxLot"
+          }
+        },
+        "adjustments": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/Adjustment"
+          }
+        },
+        "openingQuantities": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/QuantityBalance"
+          }
+        },
+        "closingQuantities": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/QuantityBalance"
+          }
+        },
+        "openingCash": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/CashBalance"
+          }
+        },
+        "closingCash": {
+          "type": "array",
+          "maxItems": 20000,
+          "items": {
+            "$ref": "#/$defs/CashBalance"
+          }
+        },
+        "tolerances": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "quantity",
+            "cash"
+          ],
+          "properties": {
+            "quantity": {
+              "$ref": "value-objects.schema.json#/$defs/Decimal"
+            },
+            "cash": {
+              "$ref": "value-objects.schema.json#/$defs/Decimal"
+            }
+          }
+        },
+        "lotStrategy": {
+          "$ref": "#/$defs/LotStrategy"
+        }
+      }
+    },
+    "WorkspaceValidationResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "semanticHash",
+        "counts",
+        "blockers",
+        "warnings"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "semanticHash": {
+          "$ref": "canonical-domain.schema.json#/$defs/Sha256"
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "eventCount",
+            "openingLotCount",
+            "adjustmentCount"
+          ],
+          "properties": {
+            "eventCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "openingLotCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "adjustmentCount": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "blockers": {
+          "$ref": "#/$defs/Findings"
+        },
+        "warnings": {
+          "$ref": "#/$defs/Findings"
+        }
+      }
+    },
+    "ReconciliationRowBase": {
+      "type": "object",
+      "required": [
+        "scopeId",
+        "opening",
+        "eventDelta",
+        "expectedClosing",
+        "actualClosing",
+        "difference",
+        "tolerance",
+        "status"
+      ],
+      "properties": {
+        "scopeId": {
+          "$ref": "canonical-domain.schema.json#/$defs/Identifier"
+        },
+        "opening": {
+          "$ref": "value-objects.schema.json#/$defs/Decimal"
+        },
+        "eventDelta": {
+          "$ref": "value-objects.schema.json#/$defs/Decimal"
+        },
+        "expectedClosing": {
+          "$ref": "value-objects.schema.json#/$defs/Decimal"
+        },
+        "actualClosing": {
+          "anyOf": [
+            {
+              "$ref": "value-objects.schema.json#/$defs/Decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "difference": {
+          "anyOf": [
+            {
+              "$ref": "value-objects.schema.json#/$defs/Decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tolerance": {
+          "$ref": "value-objects.schema.json#/$defs/Decimal"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "needs_review"
+          ]
+        }
+      }
+    },
+    "QuantityRow": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ReconciliationRowBase"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "instrumentId"
+          ],
+          "properties": {
+            "scopeId": true,
+            "instrumentId": {
+              "$ref": "canonical-domain.schema.json#/$defs/Identifier"
+            },
+            "opening": true,
+            "eventDelta": true,
+            "expectedClosing": true,
+            "actualClosing": true,
+            "difference": true,
+            "tolerance": true,
+            "status": true
+          }
+        }
+      ]
+    },
+    "CashRow": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ReconciliationRowBase"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "currency"
+          ],
+          "properties": {
+            "scopeId": true,
+            "currency": {
+              "$ref": "value-objects.schema.json#/$defs/Currency"
+            },
+            "opening": true,
+            "eventDelta": true,
+            "expectedClosing": true,
+            "actualClosing": true,
+            "difference": true,
+            "tolerance": true,
+            "status": true
+          }
+        }
+      ]
+    },
+    "IncomeLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dividendFingerprint",
+        "withholdingFingerprints",
+        "status"
+      ],
+      "properties": {
+        "dividendFingerprint": {
+          "$ref": "canonical-domain.schema.json#/$defs/Sha256"
+        },
+        "withholdingFingerprints": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/Sha256"
+          }
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "needs_review"
+          ]
+        }
+      }
+    },
+    "ReconciliationResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "semanticHash",
+        "quantity",
+        "cash",
+        "incomeLinks",
+        "blockers",
+        "warnings"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "semanticHash": {
+          "$ref": "canonical-domain.schema.json#/$defs/Sha256"
+        },
+        "quantity": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuantityRow"
+          }
+        },
+        "cash": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CashRow"
+          }
+        },
+        "incomeLinks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IncomeLink"
+          }
+        },
+        "blockers": {
+          "$ref": "#/$defs/Findings"
+        },
+        "warnings": {
+          "$ref": "#/$defs/Findings"
+        }
+      }
+    },
+    "LotsBuildResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "semanticHash",
+        "strategy",
+        "lots",
+        "allocations",
+        "transferLinks",
+        "blockers",
+        "warnings"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "semanticHash": {
+          "$ref": "canonical-domain.schema.json#/$defs/Sha256"
+        },
+        "strategy": {
+          "$ref": "#/$defs/LotStrategy"
+        },
+        "lots": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/TaxLot"
+          }
+        },
+        "allocations": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/LotAllocation"
+          }
+        },
+        "transferLinks": {
+          "type": "array",
+          "items": {
+            "$ref": "canonical-domain.schema.json#/$defs/TransferLink"
+          }
+        },
+        "blockers": {
+          "$ref": "#/$defs/Findings"
+        },
+        "warnings": {
+          "$ref": "#/$defs/Findings"
+        }
+      }
+    }
+  }
+}

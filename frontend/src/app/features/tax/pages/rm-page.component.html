@@ -1,0 +1,197 @@
+<!--
+  Purpose: Renders explicit RM evidence inputs, controls, blockers, and calculation lineage.
+  Boundaries: No filing submission, persistence, RT/RW fields, or authoritative control report.
+-->
+<section *transloco="let t" aria-labelledby="rm-title">
+  <a routerLink="/workspace" class="back-link">{{ t('rm.back') }}</a>
+  <p class="eyebrow">{{ t('rm.eyebrow') }}</p>
+  <h1 id="rm-title">{{ t('rm.title') }}</h1>
+  <p class="intro">{{ t('rm.intro') }}</p>
+  <p class="privacy-note">{{ t('rm.privacy') }}</p>
+
+  @if (!store.hasWorkspace()) {
+    <section class="panel">
+      <h2>{{ t('rm.noWorkspaceTitle') }}</h2>
+      <p>{{ t('rm.noWorkspaceBody') }}</p>
+      <a class="primary-link" routerLink="/workspace">
+        {{ t('rm.openWorkspace') }}
+      </a>
+    </section>
+  } @else {
+    <section class="panel" aria-labelledby="income-title">
+      <h2 id="income-title">{{ t('rm.incomeTitle') }}</h2>
+      <p>{{ t('rm.incomeHelp') }}</p>
+      @if (incomes.length === 0) {
+        <p class="blocked">{{ t('rm.noIncome') }}</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{{ t('rm.payment') }}</th>
+                <th>{{ t('rm.originalAmount') }}</th>
+                <th>{{ t('rm.classification') }}</th>
+                <th>{{ t('rm.stateCode') }}</th>
+                <th>{{ t('rm.withholdingReview') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of incomes; track row.fingerprint) {
+                <tr>
+                  <td>
+                    <strong>{{ row.eventType }}</strong><br />
+                    {{ row.paymentDate }}<br />
+                    <code>{{ row.instrumentId ?? '—' }}</code>
+                  </td>
+                  <td>{{ row.originalAmount }} {{ row.originalCurrency }}</td>
+                  <td>
+                    <select
+                      [name]="'rm-category-' + $index"
+                      [attr.aria-label]="t('rm.classification')"
+                      [(ngModel)]="row.category"
+                    >
+                      <option value="unclassified">{{ t('rm.unclassified') }}</option>
+                      <option value="foreign_dividend_non_qualified">
+                        {{ t('rm.foreignDividend') }}
+                      </option>
+                      <option value="foreign_account_interest">
+                        {{ t('rm.foreignInterest') }}
+                      </option>
+                      <option value="foreign_corporate_bond_coupon">
+                        {{ t('rm.foreignCoupon') }}
+                      </option>
+                      <option value="payment_in_lieu">{{ t('rm.paymentInLieu') }}</option>
+                      <option value="return_of_capital">{{ t('rm.returnOfCapital') }}</option>
+                      <option value="unsupported">{{ t('rm.unsupported') }}</option>
+                    </select>
+                  </td>
+                  <td>
+                    <label>
+                      <span class="visually-hidden">{{ t('rm.stateCode') }}</span>
+                      <input
+                        [name]="'rm-state-' + $index"
+                        [(ngModel)]="row.stateCode"
+                        inputmode="numeric"
+                        pattern="[0-9]{3}"
+                        maxlength="3"
+                      />
+                    </label>
+                  </td>
+                  <td>
+                    @for (
+                      withholding of row.withholdingCandidates;
+                      track withholding.fingerprint
+                    ) {
+                      <label class="checkbox">
+                        <input
+                          type="checkbox"
+                          [checked]="row.selectedWithholdings.includes(withholding.fingerprint)"
+                          (change)="toggleWithholding(row, withholding.fingerprint, $event)"
+                        />
+                        {{ withholding.amount?.amount }}
+                        {{ withholding.amount?.currency }}
+                      </label>
+                    }
+                    @if (row.withholdingCandidates.length === 0) {
+                      <span>{{ t('rm.noWithholdingCandidate') }}</span>
+                    }
+                    <label class="checkbox review">
+                      <input
+                        type="checkbox"
+                        [name]="'rm-review-' + $index"
+                        [(ngModel)]="row.withholdingReviewed"
+                      />
+                      {{ t('rm.reviewConfirmed') }}
+                    </label>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      <p class="scope-note">{{ t('rm.exclusions') }}</p>
+    </section>
+
+    <section class="panel" aria-labelledby="control-title">
+      <h2 id="control-title">{{ t('rm.controlTitle') }}</h2>
+      <p>{{ t('rm.controlHelp') }}</p>
+      <div class="fields">
+        <label>
+          {{ t('rm.controlType') }}
+          <select name="controlType" [(ngModel)]="controlType">
+            <option value="1042_s">1042-S</option>
+            <option value="dividend_report">Dividend Report</option>
+            <option value="crs">CRS</option>
+          </select>
+        </label>
+        <label>
+          {{ t('rm.controlCategory') }}
+          <select name="controlCategory" [(ngModel)]="controlCategory">
+            <option value="foreign_dividend_non_qualified">
+              {{ t('rm.foreignDividend') }}
+            </option>
+            <option value="foreign_account_interest">
+              {{ t('rm.foreignInterest') }}
+            </option>
+            <option value="foreign_corporate_bond_coupon">
+              {{ t('rm.foreignCoupon') }}
+            </option>
+          </select>
+        </label>
+        <label>
+          {{ t('rm.stateCode') }}
+          <input
+            name="controlStateCode"
+            [(ngModel)]="controlStateCode"
+            inputmode="numeric"
+            pattern="[0-9]{3}"
+            maxlength="3"
+          />
+        </label>
+        <label>
+          {{ t('rm.controlAmount') }}
+          <input
+            name="controlAmount"
+            [(ngModel)]="controlAmount"
+            inputmode="decimal"
+          />
+        </label>
+        <label>
+          {{ t('rm.controlPrecision') }}
+          <select name="controlPrecision" [(ngModel)]="controlPrecision">
+            <option value="whole_euro">{{ t('rm.wholeEuro') }}</option>
+            <option value="analytic">{{ t('rm.analytic') }}</option>
+          </select>
+        </label>
+        <label>
+          {{ t('rm.sourceHash') }}
+          <input name="controlSourceHash" [(ngModel)]="controlSourceHash" />
+        </label>
+        <label>
+          {{ t('rm.sourceLocator') }}
+          <input
+            name="controlSourceLocator"
+            [(ngModel)]="controlSourceLocator"
+          />
+        </label>
+      </div>
+      <p class="control">{{ t('rm.controlAuthority') }}</p>
+    </section>
+
+    <button type="button" [disabled]="busy() || !canRun()" (click)="calculate()">
+      {{ busy() ? t('rm.calculating') : t('rm.calculate') }}
+    </button>
+    @if (!canRun()) {
+      <p class="blocked">{{ t('rm.cannotRun') }}</p>
+    }
+  }
+
+  @if (result(); as calculation) {
+    <ddm-rm-result [calculation]="calculation" />
+  }
+
+  @if (statusKey(); as key) {
+    <p class="status" role="status">{{ t(key) }}</p>
+  }
+</section>

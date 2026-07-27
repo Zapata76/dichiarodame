@@ -1,0 +1,124 @@
+{
+  "request": {
+    "schemaVersion": "1.0.0",
+    "taxYear": "2025",
+    "formYear": "2026",
+    "ruleSetVersion": "it-2025-pf2026.0.4.0",
+    "holdingPeriods": [
+      {
+        "holdingId": "holding.synthetic.contract",
+        "relationshipId": "relationship.synthetic.1",
+        "intermediaryGroupId": "intermediary.synthetic.1",
+        "assetId": "asset.synthetic.contract",
+        "category": "listed_equity",
+        "stateCode": "069",
+        "ownershipPercent": "100",
+        "valueCriterion": "market_value",
+        "periodStart": "2025-01-01",
+        "periodEnd": "2025-12-31",
+        "initialValue": { "amount": "1000", "currency": "EUR" },
+        "finalValue": { "amount": "1200", "currency": "EUR" },
+        "averageValue": null,
+        "maximumValue": null,
+        "preferentialJurisdiction": false,
+        "sourceDocumentHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sourceLocator": "synthetic:holding:contract"
+      }
+    ],
+    "relationshipValuations": [],
+    "scenarioSelection": {
+      "scenarioId": "scenario.rw.analytical",
+      "confirmed": true,
+      "rationale": "Synthetic explicit scenario confirmation.",
+      "sourceDocumentHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "sourceLocator": "synthetic:scenario-confirmation"
+    }
+  },
+  "response": {
+    "schemaVersion": "1.0.0",
+    "status": "complete",
+    "filingReadiness": "calculation_complete",
+    "taxYear": "2025",
+    "formYear": "2026",
+    "ruleSetVersion": "it-2025-pf2026.0.4.0",
+    "ruleSetManifestSha256": "236c760c1ba85d638cdc499720236033fb2455190964938c9310269f8666a1ee",
+    "policy": {
+      "dayCountConvention": "inclusive_calendar_days_v1",
+      "financialRate": "0.002",
+      "preferentialRate": "0.004",
+      "currentAccountFixedTax": "34.2",
+      "currentAccountAverageThreshold": "5000",
+      "currency": "EUR",
+      "rounding": "half_up"
+    },
+    "scenarioSelection": {
+      "scenarioId": "scenario.rw.analytical",
+      "confirmed": true,
+      "rationale": "Synthetic explicit scenario confirmation.",
+      "sourceDocumentHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "sourceLocator": "synthetic:scenario-confirmation"
+    },
+    "selectedScenarioId": "scenario.rw.analytical",
+    "scenarios": [
+      {
+        "scenarioId": "scenario.rw.analytical",
+        "label": "Analytical holdings",
+        "available": true,
+        "rows": [],
+        "summary": {
+          "rowCount": "1",
+          "initialValue": "1000",
+          "finalValue": "1200",
+          "ivafe": { "analytic": "2.4", "rounded": "2.4", "scale": "2", "method": "half_up" }
+        },
+        "blockers": []
+      },
+      {
+        "scenarioId": "scenario.rw.homogeneous",
+        "label": "Homogeneous code/state aggregation",
+        "available": true,
+        "rows": [],
+        "summary": {
+          "rowCount": "1",
+          "initialValue": "1000",
+          "finalValue": "1200",
+          "ivafe": { "analytic": "2.4", "rounded": "2.4", "scale": "2", "method": "half_up" }
+        },
+        "blockers": []
+      },
+      {
+        "scenarioId": "scenario.rw.unitary",
+        "label": "Unitary financial relationship",
+        "available": false,
+        "rows": [],
+        "summary": {
+          "rowCount": "0",
+          "initialValue": "0",
+          "finalValue": "0",
+          "ivafe": { "analytic": "0", "rounded": "0", "scale": "2", "method": "half_up" }
+        },
+        "blockers": [
+          {
+            "code": "RW_UNITARY_RELATIONSHIP_EVIDENCE_REQUIRED",
+            "reference": "relationshipValuations"
+          }
+        ]
+      }
+    ],
+    "comparisons": [],
+    "blockers": [],
+    "decisions": [],
+    "calculationSemanticHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "formMapping": {
+      "schemaVersion": "1.0.0",
+      "mappingVersion": "redditi-pf-2026.rw.1.0.0",
+      "model": "RedditiPf2026",
+      "framework": "RW",
+      "section": "RW",
+      "scenarioId": "scenario.rw.analytical",
+      "rows": [],
+      "totals": []
+    },
+    "semanticHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  }
+}
